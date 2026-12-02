@@ -400,6 +400,30 @@ section{position:relative}
 .voices .top3:has(.score+.score){grid-template-columns:auto auto 1fr}.revlinks{display:flex;flex-wrap:wrap;gap:14px;margin-top:40px}.revlinks .allrev{margin:0;padding:15px 22px;border:1.5px solid var(--acc);flex:1 1 260px;justify-content:center;text-align:center}
 .allrev{display:inline-flex;margin-top:40px;font:700 12.5px/1 var(--head);letter-spacing:.14em;text-transform:uppercase;color:var(--acc);text-decoration:none;border-bottom:1.5px solid;padding-bottom:5px}
 
+
+/* 02.12 отзывы каруселью */
+.qc{--qpad:max(40px,calc((100vw - 1320px) / 2 + 40px));position:relative}
+.qtrack{display:flex;gap:18px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:8px var(--qpad) 26px;scroll-padding-inline:var(--qpad);cursor:grab;outline:none}
+.qtrack::-webkit-scrollbar{display:none}
+.qtrack.drag{scroll-snap-type:none;scroll-behavior:auto;cursor:grabbing;user-select:none}
+.qtrack .q{flex:0 0 min(420px,82vw);scroll-snap-align:start;white-space:normal}
+.qtrack .q.pp{background:var(--paper);border-color:transparent;border-top-color:var(--acc)}
+.qtrack .q.pp p,.qtrack .q.pp .who b{color:var(--paper-ink)}
+.qtrack .q.pp .who small{color:#77736a}
+.qtrack .q.pp .qm{color:var(--paper-ink);opacity:.14}
+.qtrack .q.pp .st{color:#d9a400}
+.qnav{display:flex;align-items:center;gap:18px;padding:0 var(--qpad);margin-top:4px}
+.qcount{flex:none;font:800 13px/1 var(--head);letter-spacing:.12em;color:var(--mute);white-space:nowrap}
+.qcount b{color:var(--ink);font-size:20px;margin-right:2px}
+.qbar{position:relative;flex:1;height:3px;background:var(--line2);border-radius:3px;overflow:hidden}
+.qbar i{position:absolute;top:0;bottom:0;left:0;width:20%;background:var(--acc);border-radius:3px;transition:left .3s var(--out),width .3s var(--out)}
+.qnav button{flex:none;width:54px;height:54px;border-radius:50%;border:1px solid var(--line2);background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:border-color .25s,color .25s,transform .25s}
+.qnav button:hover{border-color:var(--acc);color:var(--acc)}
+.qnav button:active{transform:scale(.94)}
+.qnav button svg{width:20px;height:20px}
+@media (hover:none){.qtrack .q{box-shadow:none}}
+@media (max-width:640px){.qc{--qpad:16px}.qnav{gap:12px}.qnav button{width:46px;height:46px}}
+
 /* ===== вопросы ===== */
 .faq .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px}
 .faq h2{font-size:clamp(46px,5.4vw,84px)}
@@ -787,7 +811,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 
 <section class="voices sec" id="voices"><div class="wrap">
 <div class="top3"><div class="score rv"><span class="tag lab"><b>Отзывы</b> · Яндекс Карты</span><b>4,9</b><div class="stars"><i></i><i></i><i></i><i></i><i class="half"></i></div><span class="lab">64 оценок · 37 отзывов</span></div>
 </div></div>
-<div class="qrow paper"><div><div class="q"><span class="qm">“</span><p>Можно было б поставить 6 звёзд-без раздумий поставил бы!</p><div><span class="who"><i>С</i><span><b>Сергей К.</b><small>Яндекс Карты</small></span></span><span class="st">★★★★★</span></div></div><div class="q"><span class="qm">“</span><p>Хочу выразить огромную благодарность Станиславу за профессионально и качественно выполненную работу.</p><div><span class="who"><i>О</i><span><b>Олег Александров</b><small>Яндекс Карты</small></span></span><span class="st">★★★★★</span></div></div><div class="q"><span class="qm">“</span><p>Можно было б поставить 6 звёзд-без раздумий поставил бы!</p><div><span class="who"><i>С</i><span><b>Сергей К.</b><small>Яндекс Карты</small></span></span><span class="st">★★★★★</span></div></div><div class="q"><span class="qm">“</span><p>Хочу выразить огромную благодарность Станиславу за профессионально и качественно выполненную работу.</p><div><span class="who"><i>О</i><span><b>Олег Александров</b><small>Яндекс Карты</small></span></span><span class="st">★★★★★</span></div></div></div></div><div class="qrow rev"><div><div class="q"><span class="qm">“</span><p>Супер мастерская!</p><div><span class="who"><i>И</i><span><b>Иван Живых</b><small>Яндекс Карты</small></span></span><span class="st">★★★★★</span></div></div><div class="q"><span class="qm">“</span><p>работой очень доволен</p><div><span class="who"><i>И</i><span><b>Илья Поляков</b><small>Яндекс Карты</small></span></span><span class="st">★★★★★</span></div></div><div class="q"><span class="qm">“</span><p>Супер мастерская!</p><div><span class="who"><i>И</i><span><b>Иван Живых</b><small>Яндекс Карты</small></span></span><span class="st">★★★★★</span></div></div><div class="q"><span class="qm">“</span><p>работой очень доволен</p><div><span class="who"><i>И</i><span><b>Илья Поляков</b><small>Яндекс Карты</small></span></span><span class="st">★★★★★</span></div></div></div></div>
+<div class="qrow paper"><div><div class="q"><span class="qm">“</span><p>Хочу выразить огромную благодарность Станиславу и его команде за профессионально и качественно выполненный ремонт и покраску моего автомобиля.</p><div><span class="who"><i>М</i><span><b>Михаил</b><small>Яндекс Карты</small></span></span><span class="st">★★★★★</span></div></div><div class="q"><span class="qm">“</span><p>Супер мастерская! На фото первые 3 фото до , последние две после. Обратились с проблемами: 1. Треснул передний бампер. 2. Помята крышка багажника. 3. Помят задний бампер. 4. В подфарных местал было замятие ( фары не в пазах ).</p><div><span class="who"><i>И</i><span><b>Иван Живых</b><small>Яндекс Карты</small></span></span><span class="st">★★★★★</span></div></div><div class="q"><span class="qm">“</span><p>Добрый день. Хочу рассказать про этих замечательных специалистов, мастеров и кудесников своего дела.. В прошлом году отдавали ТУАРЕГ ( супруги) в один из супер сервисом под покраску, после чего уехал в командировку.</p><div><span class="who"><i>В</i><span><b>Владимир Дворянчиков</b><small>Яндекс Карты</small></span></span><span class="st">★★★★★</span></div></div><div class="q"><span class="qm">“</span><p>Можно было б поставить 6 звёзд-без раздумий поставил бы! Ауди. 5 позиций: пер. бампер, два запущенных крыла🤦🏼‍♂️, порог, запущенный багажник🤦🏼‍♂️. Машину не узнал, честно!</p><div><span class="who"><i>С</i><span><b>Сергей К.</b><small>Яндекс Карты</small></span></span><span class="st">★★★★★</span></div></div><div class="q"><span class="qm">“</span><p>Хочу поблагодарить Станислава и всю его немногочисленную команду !!! Свой автомобиль , после проделанной работы( ремонт и покраска )забрала , как будто новый из автосалона ! Меня тепло встретили , все рассказали, показали .</p><div><span class="who"><i>М</i><span><b>Мария</b><small>Яндекс Карты</small></span></span><span class="st">★★★★★</span></div></div><div class="q"><span class="qm">“</span><p>Добрый день! Столкнулся с проблемой коррозии чуда автопрома VW Tiguan в районе дверных ручек , а т.ж. незначительных сколов лкп капота автомобиля за период эксплуатации с 2011 по 2023 г.</p><div><span class="who"><i>Ю</i><span><b>Юрий Голуб</b><small>Яндекс Карты</small></span></span><span class="st">★★★★★</span></div></div><div class="q"><span class="qm">“</span><p>Отдала машину после ДТП по рекомендации, не питая излишних иллюзий. Каково же было мое удивление, когда буквально через 6 дней меня пригласили её забрать-меня ждал НОВЫЙ автомобиль- настолько качественно были восстановлены…</p><div><span class="who"><i>Н</i><span><b>Наталья М.</b><small>Яндекс Карты</small></span></span><span class="st">★★★★★</span></div></div><div class="q"><span class="qm">“</span><p>Было ДТП , въехали в задний бампер . Так как сильно лопнул , было принято решение купить новый , но так как с запчастями проблема , приобрел китайский . Китайский не подошел , ребята сказали попробуют восстановить мой .</p><div><span class="who"><i>И</i><span><b>Илья Поляков</b><small>Яндекс Карты</small></span></span><span class="st">★★★★★</span></div></div><div class="q"><span class="qm">“</span><p>Хочу поблагодарить Станислава и его команду за работу!!!Ребята молодцы, знатоки своего дела, машина после небольшого ремонта как новая, краска подобрана идеально, кузовной ремонт вообще огонь, правда пришлось подождать, но за это…</p><div><span class="who"><i>Л</i><span><b>Лариса Изотова</b><small>Яндекс Карты</small></span></span><span class="st">★★★★★</span></div></div><div class="q"><span class="qm">“</span><p>Сегодня получила свою машину из сервиса( меняли пороги и крылья). Ремонт на высоте. Новые пороги и крылья настолько ювелирно вварены, установлены и покрашены, что не отличаются от заводских. Точно подобран колор краски.</p><div><span class="who"><i>Г</i><span><b>Галина Снегирёва</b><small>Яндекс Карты</small></span></span><span class="st">★★★★★</span></div></div><div class="q"><span class="qm">“</span><p>Хочу выразить огромные слова благодарности Станиславу и его команде, за безупречно проделанную работу!!!</p><div><span class="who"><i>Н</i><span><b>Наиль Р.</b><small>Яндекс Карты</small></span></span><span class="st">★★★★★</span></div></div><div class="q"><span class="qm">“</span><p>Искал долго специалистов своего дела для покраски авто. В городе мало специалистов которые хорошо делают свою работу и дают гарантию на неё.</p><div><span class="who"><i>А</i><span><b>Алексей</b><small>Яндекс Карты</small></span></span><span class="st">★★★★★</span></div></div><div class="q"><span class="qm">“</span><p>Хочу выразить огромную благодарность Станиславу за профессионально и качественно выполненную работу.</p><div><span class="who"><i>О</i><span><b>Олег Александров</b><small>Яндекс Карты</small></span></span><span class="st">★★★★★</span></div></div><div class="q"><span class="qm">“</span><p>Хочу выразить огромную благодарность Станиславу за профессионально и качественно выполненную работу.</p><div><span class="who"><i>О</i><span><b>Олег Александров</b><small>Яндекс Карты</small></span></span><span class="st">★★★★★</span></div></div></div></div><div class="qrow rev"><div></div></div>
 <div class="wrap revlinks"><a class="allrev" href="https://yandex.ru/maps/org/studiyapokraskiavtomobiley/232155461489/reviews/" target="_blank" rel="noopener">Все 37 отзывов на Яндекс Картах →</a></div></section>
 <section class="faq sec"><div class="wrap"><div><span class="tag lab"><b>Вопросы</b></span><h2 class="H big">Коротко <br>о&nbsp;главном</h2></div><div class="rv"><details open><summary>Сколько стоит ремонт?</summary><p>По прайсу сервиса: полировка автомобиля — от 20 000 ₽. Точную сумму мастер назовёт после осмотра.</p></details><details><summary>Как записаться?</summary><p>Позвоните по номеру +7 929 578-96-64, напишите в Telegram или соберите заказ-наряд на этой странице: он уйдёт сообщением.</p></details><details><summary>Как можно оплатить?</summary><p>Наличными, оплата картой, банковским переводом, безналичная.</p></details><details><summary>Где вы находитесь?</summary><p>Электросталь, Рабочая ул., 31, стр. 1.</p></details><details><summary>Во сколько работаете?</summary><p>Пн–пт 9:00–19:00, сб–вс 10:00–15:00.</p></details></div></div></section>
 <section class="final" id="contacts"><img src="img/p031.jpg" alt="Студия покраски автомобилей" loading="lazy" width="1280" height="845"><div class="wrap">
@@ -1030,7 +1054,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 
 
   // бегущие строки без дыр: набор повторяем, пока не закроет экран, сдвиг ровно на ширину набора
   var touch = matchMedia('(hover:none)').matches;
-  $$('.row>div,.qrow>div').forEach(function(tr){
+  $$('.row>div').forEach(function(tr){
     var kids = [].slice.call(tr.children), half = kids.length / 2;
     if(!half) return;
     if(touch && tr.parentNode.classList.contains('qrow')){  // телефон: сами едут, палец останавливает
@@ -1088,6 +1112,49 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 
   }); }
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit); else window.addEventListener('load',fit);
   window.addEventListener('resize',fit);
+})();
+</script>
+<script>
+// 02.12 отзывы каруселью: собираем карточки из старых строк (без повторов) и листаем нативной прокруткой
+(function(){
+  var rows = [].slice.call(document.querySelectorAll('.qrow')); if(!rows.length) return;
+  var seen = {}, lists = rows.map(function(r){ var pp = r.classList.contains('paper'), out = [];
+    [].forEach.call(r.querySelectorAll('.q'), function(q){ var k = (q.querySelector('p') || q).textContent.trim(); if(seen[k]) return; seen[k] = 1;
+      var c = q.cloneNode(true); if(pp) c.classList.add('pp'); out.push(c); }); return out; });
+  var cards = [], mx = Math.max.apply(null, lists.map(function(l){ return l.length; }));
+  for(var i = 0; i < mx; i++) lists.forEach(function(l){ if(l[i]) cards.push(l[i]); });   // через одну: светлая, тёмная
+  var n = cards.length, pad = function(v){ return (v < 10 ? '0' : '') + v; };
+  var ar = function(d){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>'; };
+  var qc = document.createElement('div'); qc.className = 'qc';
+  qc.innerHTML = '<div class="qtrack" tabindex="0" aria-label="Отзывы клиентов"></div><div class="qnav"><span class="qcount"><b>01</b>/ ' + pad(n) + '</span><span class="qbar"><i></i></span>'
+    + '<button type="button" class="qprev" aria-label="Предыдущий отзыв">' + ar('M19 12H5M11 18l-6-6 6-6') + '</button><button type="button" class="qnext" aria-label="Следующий отзыв">' + ar('M5 12h14M13 6l6 6-6 6') + '</button></div>';
+  var tr = qc.querySelector('.qtrack'); cards.forEach(function(c){ tr.appendChild(c); });
+  rows[0].parentNode.insertBefore(qc, rows[0]); rows.forEach(function(r){ r.parentNode.removeChild(r); });
+  var cnt = qc.querySelector('.qcount b'), bar = qc.querySelector('.qbar i');
+  var step = function(){ return cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : tr.clientWidth; };
+  var maxL = function(){ return tr.scrollWidth - tr.clientWidth; };
+  var go = function(d){ var m = maxL(), x = tr.scrollLeft;
+    if(d > 0 && x >= m - 4) tr.scrollTo({left:0}); else if(d < 0 && x <= 4) tr.scrollTo({left:m}); else tr.scrollBy({left:d * step()}); };
+  var paint = function(){ var m = maxL(), s = step(), idx = Math.min(n - 1, Math.round(tr.scrollLeft / s));
+    if(tr.scrollLeft >= m - 4) idx = n - 1; cnt.textContent = pad(idx + 1);
+    var w = Math.max(10, tr.clientWidth / tr.scrollWidth * 100); bar.style.width = w + '%'; bar.style.left = (m > 0 ? tr.scrollLeft / m * (100 - w) : 0) + '%'; };
+  var tk = false; tr.addEventListener('scroll', function(){ if(!tk){ tk = true; requestAnimationFrame(function(){ tk = false; paint(); }); } }, {passive:true});
+  addEventListener('resize', paint); paint();
+  // автопрокрутка: раз в 5 с, только когда блок на экране; любое касание ставит паузу на 8 с
+  var hold = 0, seen2 = false, rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var pause = function(){ hold = Date.now() + 8000; };
+  qc.querySelector('.qprev').addEventListener('click', function(){ pause(); go(-1); });
+  qc.querySelector('.qnext').addEventListener('click', function(){ pause(); go(1); });
+  ['pointerdown', 'touchstart', 'wheel', 'focusin', 'keydown'].forEach(function(e){ tr.addEventListener(e, pause, {passive:true}); });
+  qc.addEventListener('mouseenter', function(){ hold = Infinity; }); qc.addEventListener('mouseleave', function(){ hold = Date.now() + 2500; });
+  tr.addEventListener('keydown', function(e){ if(e.key === 'ArrowRight'){ e.preventDefault(); go(1); } if(e.key === 'ArrowLeft'){ e.preventDefault(); go(-1); } });
+  if('IntersectionObserver' in window) new IntersectionObserver(function(es){ seen2 = es[0].isIntersecting; }, {threshold:.4}).observe(tr); else seen2 = true;
+  if(!rm) setInterval(function(){ if(seen2 && Date.now() > hold && !document.hidden) go(1); }, 5000);
+  // мышью можно тянуть, как пальцем
+  var dn = null;
+  tr.addEventListener('mousedown', function(e){ if(e.button) return; dn = {x:e.clientX, l:tr.scrollLeft, moved:false}; tr.classList.add('drag'); });
+  addEventListener('mousemove', function(e){ if(!dn) return; var dx = e.clientX - dn.x; if(Math.abs(dx) > 3) dn.moved = true; tr.scrollLeft = dn.l - dx; });
+  addEventListener('mouseup', function(){ if(!dn) return; var s = step(), to = Math.round(tr.scrollLeft / s) * s; dn = null; tr.classList.remove('drag'); tr.scrollTo({left:to}); });
 })();
 </script>
 </body>
