@@ -67,6 +67,7 @@ a{color:inherit}
 .logo i:before{left:0;top:0;border-right:0;border-bottom:0}
 .logo i:after{right:0;bottom:0;border-left:0;border-top:0}
 .logo i svg{width:20px;height:20px}
+.logo-img{display:block;height:54px;width:auto}
 .logo b{display:block;font:900 21px/1 var(--head);font-stretch:85%;letter-spacing:.1em;text-transform:uppercase}
 .logo small{display:block;font:500 10.5px/1.2 var(--head);letter-spacing:.22em;text-transform:uppercase;color:var(--mute);margin-top:5px}
 .nav{display:flex;gap:30px;margin-left:auto;font:600 12px/1 var(--head);letter-spacing:.14em;text-transform:uppercase}
@@ -559,7 +560,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 
   body{font-size:16px;padding-bottom:76px}
   .wrap{padding:0 16px}
   .top .wrap{height:62px}.top .btn{display:none}
-  .logo i{width:34px;height:34px}.logo b{font-size:18px}.logo small{font-size:9.5px}
+  .logo-img{height:42px}.logo i{width:34px;height:34px}.logo b{font-size:18px}.logo small{font-size:9.5px}
   .hero{min-height:600px}
   .hero picture img{object-position:50% 78%}
   .hero .shade{background:linear-gradient(0deg,var(--bg) 0%,rgba(8,9,11,.92) 34%,rgba(8,9,11,.2) 62%,rgba(8,9,11,.55) 100%)}
@@ -711,7 +712,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 
 <body>
 <div class="grain" aria-hidden="true"></div>
 <header class="top"><div class="demo-strip">Демо-версия сайта для Студия покраски автомобилей<span class="long">. Фото, цены и отзывы с вашей карточки на Яндекс Картах</span></div><div class="wrap">
-<a class="logo" href="#"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></i><span><b>Студия покраски автомобилей</b><small>Покраска и кузовной ремонт</small></span></a>
+<a class="logo" href="#" aria-label="Car Paint Studio, студия покраски автомобилей"><img class="logo-img" src="img/logo.png" alt="Car Paint Studio" width="900" height="470"></a>
 <nav class="nav"><a href="#diag">Повреждения</a><a href="#cfg">Расчёт</a><a href="#works">Работы</a><a href="#how">Как работаем</a><a href="#contacts">Контакты</a></nav>
 <a class="btn btn-acc" href="#cfg">Рассчитать</a></div></header><main>
 <section class="hero"><picture><source media="(max-width:700px)" srcset="img/hero_m.jpg"><img src="img/hero_d.jpg" alt="Студия покраски автомобилей" width="1920" height="1080"></picture><div class="flash"></div><div class="shade"></div><div class="glare"></div>
