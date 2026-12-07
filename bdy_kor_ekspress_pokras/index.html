@@ -238,6 +238,33 @@ section{position:relative}
 .model{width:100%;margin-top:12px;background:var(--card);border:1px solid var(--line2);padding:17px 18px;color:var(--ink);font:500 16px var(--sans);border-radius:0}
 .model::placeholder{color:var(--mute)}
 .model:focus{outline:none;border-color:var(--acc)}
+
+/* анкета 02.12 */
+.fx{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.fld{display:flex;flex-direction:column;gap:9px;min-width:0}
+.fld.wide{grid-column:1/-1}
+.fld>span{font:700 11px/1.2 var(--head);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+.fld>span em{font-style:normal;color:var(--acc)}
+.fld>span i{font:400 12.5px/1.2 var(--sans);letter-spacing:0;text-transform:none;font-style:normal;color:var(--mute);margin-left:6px}
+.fld input,.fld textarea{width:100%;background:var(--card);border:1px solid var(--line2);padding:16px 18px;color:var(--ink);font:500 16px/1.4 var(--sans);border-radius:0;transition:border-color .25s,box-shadow .25s}
+.fld textarea{min-height:108px;resize:vertical}
+.fld input::placeholder,.fld textarea::placeholder{color:var(--mute)}
+.fld input:focus,.fld textarea:focus{outline:none;border-color:var(--acc)}
+#fVin{text-transform:uppercase;letter-spacing:.08em}#fVin::placeholder{text-transform:none;letter-spacing:0}
+.err{display:none;align-items:flex-start;gap:8px;font:500 13.5px/1.35 var(--sans);color:#ff8278}
+.err:before{content:"!";flex:none;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#ff5a4f;color:#120404;font:800 12px/1 var(--head)}
+.fld.bad .err,.err.on{display:flex}
+.fld.bad input,.fld.bad textarea{border-color:#ff5a4f;box-shadow:inset 0 0 0 1px #ff5a4f;animation:shk .38s}
+#carErr{margin-top:12px}
+.picker.bad .bt,.picker.bad #model,.picker.bad .psel{border-color:#ff5a4f}
+.picker.bad{animation:shk .38s}
+@keyframes shk{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+.sendErr{display:none;padding:14px 16px;border:1px solid #ff5a4f;background:rgba(255,90,79,.1);color:#ffb3ad;font:500 14px/1.45 var(--sans)}
+.sendErr.on{display:block;animation:shk .38s}
+@media (max-width:640px){.fx{grid-template-columns:minmax(0,1fr)}.fld.wide{grid-column:auto}}
+.paper .f dd{min-width:0;overflow-wrap:anywhere}
+.order-note{margin:0 0 12px;color:#303641;overflow-wrap:anywhere;white-space:pre-wrap}
+@media (prefers-reduced-motion:reduce){.fld.bad input,.fld.bad textarea,.picker.bad,.sendErr.on{animation:none}}
 /* бумага */
 .printer{position:sticky;top:100px}
 .slot{height:22px;background:linear-gradient(#000,#1a1d22);border:1px solid var(--line2);border-radius:4px;position:relative;z-index:2;box-shadow:0 10px 30px -10px #000}
@@ -382,6 +409,30 @@ section{position:relative}
 .qrow.paper .q .qm{color:var(--paper-ink);opacity:.14}
 .qrow.paper .q .st{color:#d9a400}
 .allrev{display:inline-flex;margin-top:40px;font:700 12.5px/1 var(--head);letter-spacing:.14em;text-transform:uppercase;color:var(--acc);text-decoration:none;border-bottom:1.5px solid;padding-bottom:5px}
+
+
+/* 02.12 отзывы каруселью */
+.qc{--qpad:max(40px,calc((100vw - 1320px) / 2 + 40px));position:relative}
+.qtrack{display:flex;gap:18px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:8px var(--qpad) 26px;scroll-padding-inline:var(--qpad);cursor:grab;outline:none}
+.qtrack::-webkit-scrollbar{display:none}
+.qtrack.drag{scroll-snap-type:none;scroll-behavior:auto;cursor:grabbing;user-select:none}
+.qtrack .q{flex:0 0 min(420px,82vw);scroll-snap-align:start;white-space:normal}
+.qtrack .q.pp{background:var(--paper);border-color:transparent;border-top-color:var(--acc)}
+.qtrack .q.pp p,.qtrack .q.pp .who b{color:var(--paper-ink)}
+.qtrack .q.pp .who small{color:#77736a}
+.qtrack .q.pp .qm{color:var(--paper-ink);opacity:.14}
+.qtrack .q.pp .st{color:#d9a400}
+.qnav{display:flex;align-items:center;gap:18px;padding:0 var(--qpad);margin-top:4px}
+.qcount{flex:none;font:800 13px/1 var(--head);letter-spacing:.12em;color:var(--mute);white-space:nowrap}
+.qcount b{color:var(--ink);font-size:20px;margin-right:2px}
+.qbar{position:relative;flex:1;height:3px;background:var(--line2);border-radius:3px;overflow:hidden}
+.qbar i{position:absolute;top:0;bottom:0;left:0;width:20%;background:var(--acc);border-radius:3px;transition:left .3s var(--out),width .3s var(--out)}
+.qnav button{flex:none;width:54px;height:54px;border-radius:50%;border:1px solid var(--line2);background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:border-color .25s,color .25s,transform .25s}
+.qnav button:hover{border-color:var(--acc);color:var(--acc)}
+.qnav button:active{transform:scale(.94)}
+.qnav button svg{width:20px;height:20px}
+@media (hover:none){.qtrack .q{box-shadow:none}}
+@media (max-width:640px){.qc{--qpad:16px}.qnav{gap:12px}.qnav button{width:46px;height:46px}}
 
 /* ===== вопросы ===== */
 .faq .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px}
@@ -683,6 +734,25 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 
 @media (max-width:760px){.winter h2{font-size:clamp(30px,10.5vw,46px);line-height:.95}.winter .wn{display:block}.winter{padding:44px 0}.winter .wrap{grid-template-columns:minmax(0,1fr);gap:22px}.winter .wpk b{font-size:20px}}
 @media (hover:none){.cur{display:none}}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .final>img{filter:none}}
+
+.hero.work-photo{background:#0b0d10}
+.hero.work-photo picture,.hero.work-photo picture img{animation:none}
+.hero.work-photo picture{inset:0 0 0 auto;width:65%;mask-image:linear-gradient(90deg,transparent,#000 27%)}
+.hero.work-photo picture img{object-position:right 42%}
+.hero.work-photo .shade{background:linear-gradient(90deg,#0b0d10 24%,rgba(11,13,16,.91) 36%,rgba(11,13,16,.28) 60%,transparent 79%),linear-gradient(0deg,#0b0d10 0%,rgba(11,13,16,.18) 30%,transparent 49%),linear-gradient(180deg,rgba(11,13,16,.82),transparent 20%)}
+.hero.work-photo .wrap{bottom:clamp(20px,7vh,80px)}
+.studio .ph.big{grid-row:auto;min-height:0;aspect-ratio:4/3}
+.studio .phs{min-height:0;aspect-ratio:4/5;grid-template-rows:repeat(2,minmax(0,1fr))}
+.studio .phs .ph{min-height:0}
+.studio .ph img{display:block;position:absolute;inset:0}
+.studio .ph.entry img{object-position:center top}
+@media (max-width:900px){
+ .hero.work-photo picture{inset:0 0 auto;width:100%;height:62%;mask-image:linear-gradient(#000 56%,transparent)}
+ .hero.work-photo picture img{object-position:78% 37%}
+ .hero.work-photo .shade{background:linear-gradient(0deg,#0b0d10 0%,#0b0d10 32%,rgba(11,13,16,.68) 47%,transparent 70%),linear-gradient(180deg,rgba(11,13,16,.73),transparent 24%)}
+ .hero.work-photo .wrap{bottom:0}
+ .studio .phs{aspect-ratio:auto;grid-template-rows:auto}
+}
 </style>
 </head>
 <body>
@@ -691,7 +761,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 
 <a class="logo" href="#"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></i><span><b>Экспресс-покрас</b><small>Кузовной ремонт и покраска</small></span></a>
 <nav class="nav"><a href="#diag">Повреждения</a><a href="#cfg">Расчёт</a><a href="#works">Работы</a><a href="#how">Как работаем</a><a href="#contacts">Контакты</a></nav>
 <a class="btn btn-acc" href="#cfg">Рассчитать</a></div></header><main>
-<section class="hero"><picture><source media="(max-width:700px)" srcset="img/p015.jpg"><img src="img/p002.jpg" alt="Экспресс-покрас" width="1280" height="960"></picture><div class="flash"></div><div class="shade"></div><div class="glare"></div>
+<section class="hero work-photo"><picture>
+<source media="(max-width:900px)" srcset="img/hero-work-mobile.webp" width="846" height="790">
+<img src="img/hero-work.webp" alt="Hyundai после кузовных работ в Экспресс-покрасе" width="960" height="720" fetchpriority="high">
+</picture><div class="shade"></div>
 <div class="hud" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="ruler"></span><span class="gps lab">N 55.9147° · E 37.8287°</span><span class="live lab"><b></b><span>каждый день 10–21</span></span></div>
 <div class="wrap">
 <div class="kick lab rise d1"><span>Кузовной ремонт в Королёве</span><span>Пионерская ул., 51Б, Королёв</span></div>
@@ -738,7 +811,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 
 <div class="dcount"><span>В наряде: <b>0</b></span><a class="btn btn-acc" href="#cfg">К заказ-наряду</a></div></div></div>
 </div></section>
 <section class="order sec" id="cfg"><div class="wrap">
-<div class="head"><div><span class="tag lab"><b>Расчёт</b> · по прайсу сервиса</span><h2 class="H big">Заказ-наряд <br><span class="acc">за минуту</span></h2></div><p class="rv">Отметьте детали и работы: покраска, ремонт, полировка. Наряд заполнится сам и уйдёт мастеру в Telegram одним сообщением.</p></div>
+<div class="head"><div><span class="tag lab"><b>Расчёт</b> · по прайсу сервиса</span><h2 class="H big">Заказ-наряд <br><span class="acc">за минуту</span></h2></div><p class="rv">Выберите работы или опишите повреждение, укажите автомобиль и телефон. Данные и предварительная стоимость соберутся в одну заявку.</p></div>
 <form class="obox" id="cfgForm" onsubmit="return false"><div class="opts">
 <div class="grp rv"><h3><i>01</i>Что сделать</h3>
 <div class="otabs">
@@ -757,17 +830,30 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 
 <div class="psel" id="psel"><svg class="sil" viewBox="0 0 120 40" aria-hidden="true"><path d=""/><circle cx="28" cy="32" r="7"/><circle cx="92" cy="32" r="7"/></svg><div><span class="lab" id="pbody"></span><b id="pname"></b></div><button type="button" class="pchg" id="pchg">Изменить</button></div>
 <div class="bgrid" id="bgrid"><button type="button" class="bt" data-brand="BMW"><b>BMW</b><small>13 моделей</small></button><button type="button" class="bt" data-brand="Mercedes-Benz"><b>Mercedes-Benz</b><small>12 моделей</small></button><button type="button" class="bt" data-brand="Audi"><b>Audi</b><small>12 моделей</small></button><button type="button" class="bt" data-brand="Porsche"><b>Porsche</b><small>7 моделей</small></button><button type="button" class="bt" data-brand="Toyota"><b>Toyota</b><small>8 моделей</small></button><button type="button" class="bt" data-brand="Lexus"><b>Lexus</b><small>7 моделей</small></button><button type="button" class="bt" data-brand="Land Rover"><b>Land Rover</b><small>6 моделей</small></button><button type="button" class="bt" data-brand="Li Auto"><b>Li Auto</b><small>4 модели</small></button><button type="button" class="bt" data-brand="Zeekr"><b>Zeekr</b><small>4 модели</small></button><button type="button" class="bt" data-brand="Kia"><b>Kia</b><small>9 моделей</small></button><button type="button" class="bt" data-brand="Hyundai"><b>Hyundai</b><small>7 моделей</small></button><button type="button" class="bt" data-brand="Volkswagen"><b>Volkswagen</b><small>7 моделей</small></button><button type="button" class="bt more" data-brand="Genesis"><b>Genesis</b><small>5 моделей</small></button><button type="button" class="bt more" data-brand="Mazda"><b>Mazda</b><small>6 моделей</small></button><button type="button" class="bt more" data-brand="Haval"><b>Haval</b><small>6 моделей</small></button><button type="button" class="bt more" data-brand="Chery"><b>Chery</b><small>5 моделей</small></button><button type="button" class="bt more" data-brand="Geely"><b>Geely</b><small>6 моделей</small></button><button type="button" class="bt more" data-brand="Exeed"><b>Exeed</b><small>4 модели</small></button><button type="button" class="bt more" data-brand="Tank"><b>Tank</b><small>3 модели</small></button><button type="button" class="bt more" data-brand="Volvo"><b>Volvo</b><small>5 моделей</small></button><button type="button" class="bt more" data-brand="Skoda"><b>Skoda</b><small>5 моделей</small></button><button type="button" class="bt more" data-brand="Nissan"><b>Nissan</b><small>5 моделей</small></button><button type="button" class="bt more" data-brand="Mitsubishi"><b>Mitsubishi</b><small>5 моделей</small></button><button type="button" class="bt more" data-brand="Infiniti"><b>Infiniti</b><small>4 модели</small></button><button type="button" class="bt more" data-brand="Changan"><b>Changan</b><small>5 моделей</small></button><button type="button" class="bt more" data-brand="Jaecoo"><b>Jaecoo</b><small>2 модели</small></button><button type="button" class="bt more" data-brand="Omoda"><b>Omoda</b><small>2 модели</small></button><button type="button" class="bt more" data-brand="Voyah"><b>Voyah</b><small>3 модели</small></button><button type="button" class="bt more" data-brand="Hongqi"><b>Hongqi</b><small>4 модели</small></button><button type="button" class="bt more" data-brand="Tesla"><b>Tesla</b><small>4 модели</small></button><button type="button" class="bt more" data-brand="Subaru"><b>Subaru</b><small>3 модели</small></button><button type="button" class="bt more" data-brand="Honda"><b>Honda</b><small>3 модели</small></button><button type="button" class="bt more" data-brand="Ford"><b>Ford</b><small>4 модели</small></button><button type="button" class="bt more" data-brand="Lada"><b>Lada</b><small>4 модели</small></button><button type="button" class="bt more" data-brand="ГАЗ"><b>ГАЗ</b><small>3 модели</small></button><button type="button" class="bt all">Все марки · 35</button><button type="button" class="bt other" data-brand="">Другая марка</button></div>
 <div class="mgrid" id="mgrid"><div class="mhead"><b></b><button type="button" class="pback" id="pback">← Все марки</button></div><div class="mlist" id="mlist"></div></div>
-<input class="model" id="model" type="text" placeholder="Марка и модель" autocomplete="off"></div></div>
+<input class="model" id="model" type="text" maxlength="80" aria-label="Марка и модель" aria-describedby="carErr" placeholder="Марка и модель" autocomplete="off"></div>
+<small class="err" id="carErr" role="alert"></small>
+<div class="fx">
+<label class="fld" data-f="year"><span>Год выпуска <em>*</em></span><input id="fYear" aria-describedby="fYearErr" aria-required="true" inputmode="numeric" maxlength="4" placeholder="Например, 2015" autocomplete="off"><small class="err" id="fYearErr" role="alert"></small></label>
+<label class="fld" data-f="km"><span>Пробег, км</span><input id="fKm" inputmode="numeric" maxlength="9" placeholder="Например, 180 000" autocomplete="off"><small class="err" role="alert"></small></label>
+<label class="fld wide" data-f="vin"><span>VIN <i>если под рукой, есть в СТС</i></span><input id="fVin" aria-describedby="fVinErr" maxlength="17" placeholder="17 знаков" autocomplete="off" autocapitalize="characters" spellcheck="false"><small class="err" id="fVinErr" role="alert"></small></label>
+</div></div>
+<div class="grp rv"><h3><i>03</i>Что повреждено</h3>
+<label class="fld" data-f="note"><span>Опишите своими словами <i>можно вместо выбора услуги</i></span><textarea id="fNote" aria-describedby="fNoteErr" maxlength="600" rows="3" placeholder="Например, вмятина и царапина на правой двери"></textarea><small class="err" id="fNoteErr" role="alert"></small></label></div>
+<div class="grp rv"><h3><i>04</i>Контакты</h3><div class="fx">
+<label class="fld" data-f="name"><span>Как к вам обращаться</span><input id="fName" maxlength="80" autocomplete="name" placeholder="Имя и фамилия"><small class="err" role="alert"></small></label>
+<label class="fld" data-f="phone"><span>Телефон <em>*</em></span><input id="fPhone" aria-describedby="fPhoneErr" aria-required="true" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (900) 000-00-00"><small class="err" id="fPhoneErr" role="alert"></small></label>
+</div></div>
 </div>
 <div class="printer rv"><div class="slot"></div><div class="paper" aria-live="polite">
 <div class="ph"><div><b>Экспресс-покрас</b><small>Кузовной ремонт и покраска · Пионерская ул., 51Б, Королёв</small></div><div class="no"><span id="ono">№ —</span><br><span id="odate"></span></div></div>
 <div class="doc">Заказ-наряд</div>
-<dl><div class="f"><dt>Автомобиль</dt><dd id="ocar">—</dd></div><div class="f"><dt>Телефон</dt><dd>+7 963 649-97-51</dd></div></dl>
+<dl><div class="f"><dt>Автомобиль</dt><dd id="ocar">—</dd></div><div class="f"><dt>VIN</dt><dd id="ovin">—</dd></div><div class="f"><dt>Клиент</dt><dd id="oname">—</dd></div><div class="f"><dt>Телефон клиента</dt><dd id="ophone">—</dd></div></dl>
+<p class="order-note" id="onote" hidden></p>
 <ul id="lines"><li class="empty"><span>Выберите работы — наряд заполнится сам</span></li></ul>
 <div class="tot"><span>Итого по прайсу</span><b id="total">—</b></div>
 <p class="fine">Указаны стартовые цены. Точную сумму мастер назовёт после осмотра. Размер скидки для пенсионеров уточняйте при записи.</p>
 <div class="stamp">Предварительный<br>расчёт</div></div>
-<div class="send"><a class="btn btn-acc" id="sendTg" href="https://t.me/+79636499751" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11l6 2 2 6 3-4 5 4z"/><path d="m9 13 8-6"/></svg> Отправить наряд в Telegram</a>
+<div class="send"><div class="sendErr" id="sendErr" role="alert"></div><a class="btn btn-acc" id="sendTg" href="https://t.me/+79636499751" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11l6 2 2 6 3-4 5 4z"/><path d="m9 13 8-6"/></svg> Отправить наряд в Telegram</a>
 <div class="alt"><a id="sendWa" href="https://wa.me/79636499751" target="_blank" rel="noopener">WhatsApp</a><a href="tel:+79636499751">Позвонить</a></div></div></div>
 </form></div></section>
 <section class="works sec" id="works"><div class="pin"><div class="ghost" aria-hidden="true">Машина · Kia · Покраска · Крыша · Hyundai · BMW · Mitsubishi · Pajero</div>
@@ -782,10 +868,15 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 
 <div class="tl"><span class="bar"></span><article class="stp"><span class="dot">01</span><h3>Попали в цвет</h3><div class="im"><img src="img/p004.jpg" alt="Попали в цвет" loading="lazy" width="868" height="871"></div><blockquote>«Отдал на покраску бампер (краска 3х слойная белый перламутр) попали чётко в цвет, в сроки уложились.»<cite class="lab">Евгений, отзыв на Яндекс Картах</cite></blockquote></article><article class="stp"><span class="dot">02</span><h3>Всё объяснят</h3><div class="im"><img src="img/p017.jpg" alt="Всё объяснят" loading="lazy" width="960" height="1280"></div><blockquote>«Все показали, рассказали, дали рекомендации.»<cite class="lab">Наталья, отзыв на Яндекс Картах</cite></blockquote></article><article class="stp"><span class="dot">03</span><h3>Как новая</h3><div class="im"><img src="img/p021.jpg" alt="Как новая" loading="lazy" width="960" height="1280"></div><blockquote>«Заделали так, что не придраться, бампер как новый.»<cite class="lab">Оксана Ш, отзыв на Яндекс Картах</cite></blockquote></article><article class="stp"><span class="dot">04</span><h3>Без лишних работ</h3><div class="im"><img src="img/p023.jpg" alt="Без лишних работ" loading="lazy" width="960" height="1280"></div><blockquote>«Всё сделали очень аккуратно, в срок, без лишних доплат.»<cite class="lab">Анна Г., отзыв на Яндекс Картах</cite></blockquote></article></div></div></section>
 <section class="studio sec"><div class="wrap">
 <div class="top2"><div><span class="tag lab"><b>Сервис</b> · Пионерская ул., 51Б, Королёв</span><h2 class="H big">Сервис <br>на Пионерской</h2></div><div class="card-live"><span class="live lab"><b></b><span>каждый день 10–21</span></span></div></div>
-<div class="grid"><div class="ph big wipe"><img src="img/p039.jpg" alt="Студия Экспресс-покрас" loading="lazy" width="960" height="1280"><span class="lab">Бокс</span></div><div class="phs"><div class="ph wipe"><img src="img/p007.jpg" alt="Студия Экспресс-покрас" loading="lazy" width="1151" height="865"></div><div class="ph wipe"><img src="img/p006.jpg" alt="Студия Экспресс-покрас" loading="lazy" width="1280" height="960"><span class="lab">Вход</span></div></div></div>
-<dl class="spec rv"><div><dt class="lab">Рейтинг</dt><dd>5,0 ★ · 252 оценок</dd></div><div><dt class="lab">Адрес</dt><dd>Пионерская ул., 51Б, Королёв</dd></div><div><dt class="lab">Часы</dt><dd>Каждый день 10:00–21:00</dd></div><div><dt class="lab">Работ в прайсе</dt><dd>4</dd></div><div><dt class="lab">Режим</dt><dd>каждый день, 10–21</dd></div></dl></div></section>
+<div class="grid">
+<div class="ph big wipe"><img src="img/p007.jpg" alt="Покрасочная камера в Экспресс-покрасе" loading="lazy" width="1151" height="865"><span class="lab">Покрасочная камера</span></div>
+<div class="phs">
+<div class="ph wipe"><img src="img/p002.jpg" alt="Автомобиль в рабочей зоне сервиса" loading="lazy" width="1280" height="960"><span class="lab">Рабочая зона</span></div>
+<div class="ph entry wipe"><img src="img/p038.jpg" alt="Дверь с табличкой Экспресс-покрас на Пионерской" loading="lazy" width="960" height="1280"><span class="lab">Вход в сервис</span></div>
+</div></div>
+<dl class="spec rv"><div><dt class="lab">Рейтинг</dt><dd>5,0 ★ · 252 оценки</dd></div><div><dt class="lab">Адрес</dt><dd>Пионерская ул., 51Б, Королёв</dd></div><div><dt class="lab">Часы</dt><dd>Каждый день 10:00–21:00</dd></div><div><dt class="lab">Работ в прайсе</dt><dd>4</dd></div><div><dt class="lab">Режим</dt><dd>каждый день, 10–21</dd></div></dl></div></section>
 <section class="voices sec" id="voices"><div class="wrap">
-<div class="top3"><div class="score rv"><span class="tag lab"><b>Отзывы</b> · Яндекс Карты</span><b>5,0</b><div class="stars"><i></i><i></i><i></i><i></i><i></i></div><span class="lab">252 оценок · 229 отзывов</span></div>
+<div class="top3"><div class="score rv"><span class="tag lab"><b>Отзывы</b> · Яндекс Карты</span><b>5,0</b><div class="stars"><i></i><i></i><i></i><i></i><i></i></div><span class="lab">252 оценки · 229 отзывов</span></div>
 </div></div>
 <div class="qrow paper"><div><div class="q"><span class="qm">“</span><p>Ребята, молодцы, все поправили, покрасили, машинка снова,как конфетка.</p><div><span class="who"><i>I</i><span><b>IRADIADA</b><small>Яндекс Карты</small></span></span><span class="st">★★★★★</span></div></div><div class="q"><span class="qm">“</span><p>Весь материал качественный и краску подбирают в цвет, что не мало важно.</p><div><span class="who"><i>А</i><span><b>Александр</b><small>Яндекс Карты</small></span></span><span class="st">★★★★★</span></div></div><div class="q"><span class="qm">“</span><p>Вежливый персонал, все понятно и прозрачно.</p><div><span class="who"><i>Н</i><span><b>Никита Шутенко</b><small>Яндекс Карты</small></span></span><span class="st">★★★★★</span></div></div><div class="q"><span class="qm">“</span><p>Ребята, молодцы, все поправили, покрасили, машинка снова,как конфетка.</p><div><span class="who"><i>I</i><span><b>IRADIADA</b><small>Яндекс Карты</small></span></span><span class="st">★★★★★</span></div></div><div class="q"><span class="qm">“</span><p>Весь материал качественный и краску подбирают в цвет, что не мало важно.</p><div><span class="who"><i>А</i><span><b>Александр</b><small>Яндекс Карты</small></span></span><span class="st">★★★★★</span></div></div><div class="q"><span class="qm">“</span><p>Вежливый персонал, все понятно и прозрачно.</p><div><span class="who"><i>Н</i><span><b>Никита Шутенко</b><small>Яндекс Карты</small></span></span><span class="st">★★★★★</span></div></div></div></div><div class="qrow rev"><div><div class="q"><span class="qm">“</span><p>Я ДОВОЛЕН работой этой команды спецов и с удовольствием продолжаю вояжировать на своей Camry</p><div><span class="who"><i>В</i><span><b>Вс Свс</b><small>Яндекс Карты</small></span></span><span class="st">★★★★★</span></div></div><div class="q"><span class="qm">“</span><p>Много лет на разных автомашинах работа всегда выполняется качественно, быстро и недорого!</p><div><span class="who"><i>В</i><span><b>Вадим С.</b><small>Яндекс Карты</small></span></span><span class="st">★★★★★</span></div></div><div class="q"><span class="qm">“</span><p>Нашла самый лучший кузовной ремонт в Королеве.</p><div><span class="who"><i>О</i><span><b>Ольга Григорьева</b><small>Яндекс Карты</small></span></span><span class="st">★★★★★</span></div></div><div class="q"><span class="qm">“</span><p>Я ДОВОЛЕН работой этой команды спецов и с удовольствием продолжаю вояжировать на своей Camry</p><div><span class="who"><i>В</i><span><b>Вс Свс</b><small>Яндекс Карты</small></span></span><span class="st">★★★★★</span></div></div><div class="q"><span class="qm">“</span><p>Много лет на разных автомашинах работа всегда выполняется качественно, быстро и недорого!</p><div><span class="who"><i>В</i><span><b>Вадим С.</b><small>Яндекс Карты</small></span></span><span class="st">★★★★★</span></div></div><div class="q"><span class="qm">“</span><p>Нашла самый лучший кузовной ремонт в Королеве.</p><div><span class="who"><i>О</i><span><b>Ольга Григорьева</b><small>Яндекс Карты</small></span></span><span class="st">★★★★★</span></div></div></div></div>
 <div class="wrap"><a class="allrev" href="https://yandex.ru/maps/org/ekspress_pokras/17557304443/reviews/" target="_blank" rel="noopener">Все 229 отзывов на Яндекс Картах →</a></div></section>
@@ -914,7 +1005,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 
       $$('.bt[data-brand]', pkr).forEach(function(b){ b.addEventListener('click', function(){
         var br = b.dataset.brand;
         if(!br){ pick = {brand:'', model:'', body:''}; mode('other'); $('#model').focus(); upd(); return; }
-        pick = {brand:br, model:'', body:''}; mode('brand');
+        pick = {brand:br, model:'', body:''}; mode('brand'); upd();
         mlist.innerHTML = CARS[br].map(function(m, i){ return '<button type="button" class="mt" data-i="' + i + '"><b>' + m[0] + '</b><small>' + m[1] + '</small></button>'; }).join('');
         $('.mhead b', pkr) && ($('.mhead b', pkr).textContent = br);
       }); });
@@ -923,9 +1014,18 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 
         var m = CARS[pick.brand][+b.dataset.i]; pick.model = m[0]; pick.body = m[1]; mode('done');
         $('#pname').textContent = pick.brand + ' ' + pick.model; $('#pbody').textContent = pick.body;
         $('.sil path', pkr).setAttribute('d', SIL[silOf(pick.body)]); upd(); });
-      $('#pback').addEventListener('click', function(){ mode(''); });
+      $('#pback').addEventListener('click', function(){ mode(''); upd(); });
       $('#pchg').addEventListener('click', function(){ pick = {brand:'', model:'', body:''}; mode(''); upd(); });
     }
+    // данные для заявки
+    var YNOW = new Date().getFullYear();
+    var kmf = function(v){ return String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); };
+    var digits = function(v){ return (v || '').replace(/\D/g, ''); };
+    var phoneFmt = function(v){ var d = digits(v); if(!d) return ''; if(d[0] === '8') d = '7' + d.slice(1); if(d[0] === '9') d = '7' + d; if(d[0] !== '7') d = '7' + d; d = d.slice(0, 11);
+      var r = '+7'; if(d.length > 1) r += ' (' + d.slice(1, 4); if(d.length >= 4) r += ')'; if(d.length > 4) r += ' ' + d.slice(4, 7); if(d.length > 7) r += '-' + d.slice(7, 9); if(d.length > 9) r += '-' + d.slice(9, 11); return r; };
+    var LAT = {'А':'A','В':'B','С':'C','Е':'E','Н':'H','К':'K','М':'M','О':'O','Р':'P','Т':'T','Х':'X','У':'Y'};
+    var form = function(){ return {year:$('#fYear').value.trim(), km:digits($('#fKm').value), vin:$('#fVin').value.trim().toUpperCase(),
+      name:$('#fName').value.trim().replace(/\s+/g, ' '), phone:$('#fPhone').value.trim(), note:$('#fNote').value.trim()}; };
     var state = function(){
       var p = $('input[name=pk]:checked', f), els = $$('input[name=el]:checked', f).map(function(i){ return i.value; });
       var add = $$('input[name=add]:checked', f), model = $('#model').value.trim();
@@ -940,15 +1040,21 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 
         if(i.dataset.ask){ ask = true; rows.push({k:'add-' + i.value, t:i.value, v:'после диагностики'}); return; }  // СТО price_mode=hide
         sum += +i.dataset.price; if(i.dataset.from) from = true;
         rows.push({k:'add-' + i.value, t:i.value, v:(i.dataset.from ? 'от ' : '') + fmt(+i.dataset.price)}); });
-      var car = pick.model ? pick.brand + ' ' + pick.model + ', ' + pick.body : model;
+      var car = pick.model ? pick.brand + ' ' + pick.model + ', ' + pick.body : (pkr.classList.contains('other') ? model : '');
+      var F = form();
+      var carFull = car ? car + (F.year ? ', ' + F.year + ' г.' : '') + (F.km ? ', пробег ' + kmf(F.km) + ' км' : '') : '';
       var m = 'Здравствуйте! Хочу рассчитать работы в ' + NAME + '.';
-      if(car) m += '\nМашина: ' + car + '.';
+      if(F.name) m += '\nИмя: ' + F.name + '.';
+      if(F.phone) m += '\nТелефон: ' + F.phone + '.';
+      if(carFull) m += '\nМашина: ' + carFull + '.';
+      if(F.vin) m += '\nVIN: ' + F.vin + '.';
       if(p && p.value) m += '\nПлёнка: ' + p.value.toLowerCase() + (cl || '') + (p.dataset.custom && els.length ? ' (' + els.map(function(z){ return ZN[z].toLowerCase(); }).join(', ') + ')' : '') + (ask ? ' — цену хочу узнать на осмотре' : '') + '.';
       if(add.length) m += (p && p.value ? '\nЕщё: ' : '\nРаботы: ') + add.map(function(i){ return i.value.toLowerCase(); }).join(', ') + '.';
-      if(sum) m += '\nПо прайсу на сайте выходит ' + (from ? 'от ' : 'около ') + fmt(sum) + (ask ? ' плюс плёнка' : '') + '. Когда можно приехать на осмотр?';
-      else if(ask) m += '\nКогда можно приехать на осмотр?';
+      if(F.note) m += '\nЧто повреждено: ' + F.note;
+      if(sum) m += '\nПо прайсу на сайте выходит ' + (from ? 'от ' : 'около ') + fmt(sum) + (ask ? ' плюс плёнка' : '') + '.';
+      m += '\nКогда можно приехать на осмотр?';
       if(window.CLUB) m += window.CLUB();  // клуб клиентов: «от кого» и «напомнить о повторе»
-      return {m:m, sum:sum, from:from, rows:rows, car:car, ask:ask};
+      return {m:m, sum:sum, from:from, rows:rows, car:car, carFull:carFull, ask:ask, F:F};
     };
     var shown = 0, raf;
     var animateTo = function(v, from){ var a = shown, t0 = null; shown = v; cancelAnimationFrame(raf);
@@ -961,14 +1067,71 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 
         return '<li class="' + (x.sub ? 'sub ' : '') + (prev[x.k] ? '' : 'new') + '"><span>' + (x.sub ? '— ' : '') + x.t + '</span>' + (x.v ? '<i></i><b>' + x.v + '</b>' : '') + '</li>'; }).join('')
         : '<li class="empty"><span>Выберите работы слева — наряд заполнится сам</span></li>';
       prev = cur;
-      $('#ocar').textContent = r.car || '—';
+      $('#ocar').textContent = r.carFull || '—';
+      $('#ovin').textContent = r.F.vin || '—';
+      $('#oname').textContent = r.F.name || '—';
+      $('#ophone').textContent = r.F.phone || '—';
+      $('#onote').textContent = r.F.note ? 'Что повреждено: ' + r.F.note : '';
+      $('#onote').hidden = !r.F.note;
       stamp.classList.toggle('on', r.sum > 0 || r.ask);
       var wl = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(r.m);
       if(sendTg.dataset.wa) sendTg.href = wl; else { $('#sendWa').href = wl; if(TGD) sendTg.href = TGB + '?text=' + encodeURIComponent(r.m); }
-      if(dockBtn){ dockBtn.textContent = r.sum ? 'Отправить · ' + (r.from ? 'от ' : '') + fmt(r.sum) : 'Рассчитать';
-        dockBtn.href = r.sum ? sendTg.href : '#cfg'; if(r.sum) dockBtn.target = '_blank'; else dockBtn.removeAttribute('target'); }
+      if(dockBtn){
+        var ready = !errorsFor(r).length;
+        dockBtn.textContent = ready ? 'Отправить' : 'К расчёту';
+        if(r.sum) dockBtn.textContent += ' · ' + (r.from ? 'от ' : '') + fmt(r.sum);
+        dockBtn.href = ready ? sendTg.href : '#cfg';
+        if(ready) { dockBtn.target = '_blank'; dockBtn.rel = 'noopener'; }
+        else dockBtn.removeAttribute('target');
+      }
+      if(checkedOnce) showErrors(errorsFor(r));
     };
-    f.addEventListener('change', upd); $('#model').addEventListener('input', upd); upd();
+    function errorsFor(r){
+      var F = r.F, errors = {};
+      if(!r.car) errors.car = pkr.classList.contains('other') ? 'Напишите марку и модель' : 'Выберите марку и модель';
+      if(!/^\d{4}$/.test(F.year) || +F.year < 1960 || +F.year > YNOW + 1) errors.year = F.year ? 'Укажите год четырьмя цифрами, от 1960 до ' + (YNOW + 1) : 'Укажите год выпуска';
+      if(!/^7\d{10}$/.test(digits(F.phone))) errors.phone = 'Укажите телефон с 10 цифрами после +7';
+      if(F.vin && !/^[A-HJ-NPR-Z0-9]{17}$/.test(F.vin)) errors.vin = 'Проверьте VIN: 17 латинских букв и цифр, без I, O и Q';
+      if(!r.rows.length && !F.note) errors.note = 'Выберите работу или опишите повреждение';
+      return Object.keys(errors).map(function(key){ return {key:key, text:errors[key]}; });
+    }
+    var checkedOnce = false, sendErr = $('#sendErr');
+    var errorFields = {car:pkr, year:$('.fld[data-f="year"]', f), phone:$('.fld[data-f="phone"]', f), vin:$('.fld[data-f="vin"]', f), note:$('.fld[data-f="note"]', f)};
+    function showErrors(errors){
+      Object.keys(errorFields).forEach(function(key){
+        var field = errorFields[key], issue = errors.find(function(error){ return error.key === key; });
+        var label = key === 'car' ? $('#carErr') : $('.err', field), input = $('input,textarea', field);
+        field.classList.toggle('bad', !!issue);
+        label.textContent = issue ? issue.text : '';
+        if(key === 'car') label.classList.toggle('on', !!issue);
+        if(input) input.setAttribute('aria-invalid', issue ? 'true' : 'false');
+      });
+      sendErr.textContent = errors.length ? 'Проверьте выделенные поля перед отправкой.' : '';
+      sendErr.classList.toggle('on', !!errors.length);
+    }
+    function guard(event){
+      if(this === dockBtn && this.getAttribute('href') === '#cfg') return;
+      var errors = errorsFor(state());
+      checkedOnce = true;
+      showErrors(errors);
+      if(!errors.length) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      var field = errorFields[errors[0].key];
+      var input = $('input,textarea', field), focusTarget = input && input.getClientRects().length ? input : $('button', field);
+      if(focusTarget) focusTarget.focus({preventScroll:true});
+      field.scrollIntoView({behavior:reduce ? 'auto' : 'smooth', block:'center'});
+    }
+    [sendTg, $('#sendWa'), dockBtn].forEach(function(link){ if(link) link.addEventListener('click', guard, true); });
+
+    $('#fYear').addEventListener('input', function(){ this.value = digits(this.value).slice(0, 4); });
+    $('#fKm').addEventListener('input', function(){ var v = digits(this.value).slice(0, 7); this.value = v ? kmf(v) : ''; });
+    $('#fVin').addEventListener('input', function(){ this.value = this.value.toUpperCase().replace(/[АВСЕНКМОРТХУ]/g, function(v){ return LAT[v]; }).replace(/[^A-Z0-9]/g, '').slice(0, 17); });
+    $('#fPhone').addEventListener('input', function(e){ if(!e.inputType || e.inputType.indexOf('delete') !== 0) this.value = phoneFmt(this.value); });
+    $('#fPhone').addEventListener('blur', function(){ this.value = phoneFmt(this.value); upd(); });
+    f.addEventListener('change', upd);
+    f.addEventListener('input', function(e){ if(e.target.matches('input:not([type="checkbox"]),textarea')) upd(); });
+    upd();
     var toast = $('#toast'), tt;
     var copyGo = function(){ try{ navigator.clipboard.writeText(state().m).then(function(){ toast.textContent = 'Наряд уже в чате. Если поле пустое, нажмите «Вставить»'; toast.className = 'toast on'; clearTimeout(tt); tt = setTimeout(function(){ toast.className = 'toast'; }, 3500); }); }catch(e){} };
     if(!sendTg.dataset.wa) sendTg.addEventListener('click', copyGo);
@@ -998,7 +1161,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 
   }
 
   // бегущие строки без дыр: набор повторяем, пока не закроет экран, сдвиг ровно на ширину набора
-  $$('.row>div,.qrow>div').forEach(function(tr){
+  $$('.row>div').forEach(function(tr){
     var kids = [].slice.call(tr.children), half = kids.length / 2;
     if(!half) return;
     var w = kids[half].offsetLeft - kids[0].offsetLeft; if(w <= 0) return;
@@ -1046,6 +1209,49 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 
   }); }
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit); else window.addEventListener('load',fit);
   window.addEventListener('resize',fit);
+})();
+</script>
+<script>
+// 02.12 отзывы каруселью: собираем карточки из старых строк (без повторов) и листаем нативной прокруткой
+(function(){
+  var rows = [].slice.call(document.querySelectorAll('.qrow')); if(!rows.length) return;
+  var seen = {}, lists = rows.map(function(r){ var pp = r.classList.contains('paper'), out = [];
+    [].forEach.call(r.querySelectorAll('.q'), function(q){ var k = (q.querySelector('p') || q).textContent.trim(); if(seen[k]) return; seen[k] = 1;
+      var c = q.cloneNode(true); if(pp) c.classList.add('pp'); out.push(c); }); return out; });
+  var cards = [], mx = Math.max.apply(null, lists.map(function(l){ return l.length; }));
+  for(var i = 0; i < mx; i++) lists.forEach(function(l){ if(l[i]) cards.push(l[i]); });   // через одну: светлая, тёмная
+  var n = cards.length, pad = function(v){ return (v < 10 ? '0' : '') + v; };
+  var ar = function(d){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>'; };
+  var qc = document.createElement('div'); qc.className = 'qc';
+  qc.innerHTML = '<div class="qtrack" tabindex="0" aria-label="Отзывы клиентов"></div><div class="qnav"><span class="qcount"><b>01</b>/ ' + pad(n) + '</span><span class="qbar"><i></i></span>'
+    + '<button type="button" class="qprev" aria-label="Предыдущий отзыв">' + ar('M19 12H5M11 18l-6-6 6-6') + '</button><button type="button" class="qnext" aria-label="Следующий отзыв">' + ar('M5 12h14M13 6l6 6-6 6') + '</button></div>';
+  var tr = qc.querySelector('.qtrack'); cards.forEach(function(c){ tr.appendChild(c); });
+  rows[0].parentNode.insertBefore(qc, rows[0]); rows.forEach(function(r){ r.parentNode.removeChild(r); });
+  var cnt = qc.querySelector('.qcount b'), bar = qc.querySelector('.qbar i');
+  var step = function(){ return cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : tr.clientWidth; };
+  var maxL = function(){ return tr.scrollWidth - tr.clientWidth; };
+  var go = function(d){ var m = maxL(), x = tr.scrollLeft;
+    if(d > 0 && x >= m - 4) tr.scrollTo({left:0}); else if(d < 0 && x <= 4) tr.scrollTo({left:m}); else tr.scrollBy({left:d * step()}); };
+  var paint = function(){ var m = maxL(), s = step(), idx = Math.min(n - 1, Math.round(tr.scrollLeft / s));
+    if(tr.scrollLeft >= m - 4) idx = n - 1; cnt.textContent = pad(idx + 1);
+    var w = Math.max(10, tr.clientWidth / tr.scrollWidth * 100); bar.style.width = w + '%'; bar.style.left = (m > 0 ? tr.scrollLeft / m * (100 - w) : 0) + '%'; };
+  var tk = false; tr.addEventListener('scroll', function(){ if(!tk){ tk = true; requestAnimationFrame(function(){ tk = false; paint(); }); } }, {passive:true});
+  addEventListener('resize', paint); paint();
+  // автопрокрутка: раз в 5 с, только когда блок на экране; любое касание ставит паузу на 8 с
+  var hold = 0, seen2 = false, rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var pause = function(){ hold = Date.now() + 8000; };
+  qc.querySelector('.qprev').addEventListener('click', function(){ pause(); go(-1); });
+  qc.querySelector('.qnext').addEventListener('click', function(){ pause(); go(1); });
+  ['pointerdown', 'touchstart', 'wheel', 'focusin', 'keydown'].forEach(function(e){ tr.addEventListener(e, pause, {passive:true}); });
+  qc.addEventListener('mouseenter', function(){ hold = Infinity; }); qc.addEventListener('mouseleave', function(){ hold = Date.now() + 2500; });
+  tr.addEventListener('keydown', function(e){ if(e.key === 'ArrowRight'){ e.preventDefault(); go(1); } if(e.key === 'ArrowLeft'){ e.preventDefault(); go(-1); } });
+  if('IntersectionObserver' in window) new IntersectionObserver(function(es){ seen2 = es[0].isIntersecting; }, {threshold:.4}).observe(tr); else seen2 = true;
+  if(!rm) setInterval(function(){ if(seen2 && Date.now() > hold && !document.hidden) go(1); }, 5000);
+  // мышью можно тянуть, как пальцем
+  var dn = null;
+  tr.addEventListener('mousedown', function(e){ if(e.button) return; dn = {x:e.clientX, l:tr.scrollLeft, moved:false}; tr.classList.add('drag'); });
+  addEventListener('mousemove', function(e){ if(!dn) return; var dx = e.clientX - dn.x; if(Math.abs(dx) > 3) dn.moved = true; tr.scrollLeft = dn.l - dx; });
+  addEventListener('mouseup', function(){ if(!dn) return; var s = step(), to = Math.round(tr.scrollLeft / s) * s; dn = null; tr.classList.remove('drag'); tr.scrollTo({left:to}); });
 })();
 </script>
 </body>
