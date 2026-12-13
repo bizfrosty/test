@@ -1,13 +1,10 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<script>/* 29.10: F5 посреди страницы — браузер не прыгает сам (высоты блоков считаются после загрузки фото), возвращаем место после load */
-try{history.scrollRestoration='manual';var _sy=+sessionStorage.getItem('sy'+location.pathname)||0;
-addEventListener('beforeunload',function(){sessionStorage.setItem('sy'+location.pathname,scrollY)});
-addEventListener('load',function(){if(_sy)setTimeout(function(){scrollTo({top:_sy,behavior:'instant'})},150)});}catch(e){}</script>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Студия покраски автомобилей Покраска и кузовной ремонт, кузовной ремонт в Электростали</title>
+<title>Car Paint Studio — покраска и кузовной ремонт в Электростали</title>
 <meta name="description" content="Кузовной ремонт, покраска автомобилей. Электросталь, Рабочая ул., 31, стр. 1. 4,9 на Яндекс Картах, 37 отзывов.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#08090b">
@@ -37,29 +34,13 @@ a{color:inherit}
 .btn-acc{background:var(--acc);color:var(--acc-ink)}
 .btn-acc:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.65) 50%,transparent 70%);transform:translateX(-120%);transition:transform .8s var(--out)}
 .btn-acc:hover:after{transform:translateX(120%)}
-.btn-ghost{box-shadow:inset 0 0 0 1px var(--line2);color:var(--ink);background:rgba(8,9,11,.4);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.btn-ghost{box-shadow:inset 0 0 0 1px var(--line2);color:var(--ink);background:rgba(8,9,11,.4);}
 .btn-ghost:hover{box-shadow:inset 0 0 0 1px var(--acc);color:var(--acc)}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 
-/* шум плёнки поверх всего */
-.grain{position:fixed;inset:0;z-index:80;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-@keyframes grain{0%{background-position:0 0}20%{background-position:-37px 21px}40%{background-position:29px -43px}60%{background-position:-18px -11px}80%{background-position:41px 33px}100%{background-position:0 0}}
-
-/* превью */
-.top.solid .demo-strip{display:none}
-.demo-strip{position:relative;z-index:50;background:var(--acc);color:var(--acc-ink);font:600 12.5px/1.4 var(--sans);text-align:center;padding:8px 16px}
-.demo-strip a{color:inherit}
-.wm{position:fixed;inset:-25%;z-index:90;pointer-events:none;display:flex;flex-wrap:wrap;gap:70px 90px;align-content:center;justify-content:center;transform:rotate(-24deg);opacity:.06;font:700 19px var(--head);letter-spacing:.06em;color:#fff;overflow:hidden;contain:strict;will-change:transform}
-.wm span{white-space:nowrap}
-
-/* курсор */
-.cur{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:1.5px solid var(--acc);border-radius:50%;z-index:100;pointer-events:none;transition:width .3s var(--out),height .3s var(--out),margin .3s var(--out),background .3s,opacity .3s;opacity:0;will-change:transform}
-.cur.on{opacity:1}
-.cur.big{width:70px;height:70px;margin:-35px 0 0 -35px;background:rgba(var(--acc-rgb),.15)}
-
 /* шапка */
 .top{position:fixed;top:0;left:0;right:0;z-index:40;transition:background .4s,border-color .4s,transform .4s var(--out);border-bottom:1px solid transparent}
-.top.solid{background:rgba(8,9,11,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-color:var(--line)}
+.top.solid{background:rgba(8,9,11,.97);border-color:var(--line)}
 .top .wrap{display:flex;align-items:center;gap:30px;height:76px}
 .logo{display:flex;align-items:center;gap:13px;text-decoration:none}
 .logo i{position:relative;width:40px;height:40px;display:grid;place-items:center;color:var(--acc)}
@@ -76,95 +57,9 @@ a{color:inherit}
 .nav a:hover{color:var(--ink)}.nav a:hover:after{right:0}
 .top .btn{min-height:46px;padding:0 22px;font-size:12px}
 
-/* ===== первый экран: в боксе включается свет ===== */
-.hero{position:relative;height:100svh;min-height:640px;overflow:hidden;isolation:isolate;background:#000}
-.hero picture,.hero picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero picture{z-index:-3;animation:lights 2.6s linear both}
-.hero .hblur,.hero .htall{display:none}
-/* 09.10: кузовной — первый экран «до / после» (site.json "hero_ba": [до, после]); ползунок сам проезжает, потом тянется */
-.hero .hba{display:none}
-.hero.ba picture{display:none}
-.hero.ba .hblur{display:block;position:absolute;inset:-40px;z-index:-4;background-size:cover;background-position:center;transform:translateZ(0)}
-.hero.ba .hba{display:block;position:absolute;z-index:-1;right:3%;top:150px;width:min(46%,720px);aspect-ratio:var(--ar,1.4);max-height:calc(100% - 390px);border:1px solid rgba(255,255,255,.18);box-shadow:0 40px 90px rgba(0,0,0,.6);overflow:hidden;--x:100%;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}
-.hba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
-.hba .ba-b{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
-.hba .ba-h{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 18px rgba(255,255,255,.7)}
-.hba .ba-h i{position:absolute;top:50%;left:50%;width:48px;height:48px;margin:-24px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 7px rgba(var(--acc-rgb),.25),0 10px 30px rgba(0,0,0,.5)}
-.hba .ba-h i:before{content:"‹ ›";position:absolute;inset:0;display:grid;place-items:center;color:var(--acc-ink);font:900 19px/1 var(--head);letter-spacing:5px;padding-left:5px}
-@media (min-width:901px){.hero.ba h1.H{font-size:clamp(56px,7.2vw,124px);max-width:52%}}
-.hba .bl{position:absolute;bottom:14px;padding:8px 11px;background:rgba(8,9,11,.82);border:1px solid var(--line2);font:700 11.5px/1 var(--head);letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
-.hba .bl.l{left:14px}.hba .bl.r{right:14px;color:var(--acc)}
-.hero.ba .shade{background:linear-gradient(90deg,rgba(8,9,11,.96) 0%,rgba(8,9,11,.8) 38%,rgba(8,9,11,.35) 70%),linear-gradient(0deg,var(--bg) 0%,rgba(8,9,11,0) 30%)}
-@media (max-width:900px){
-  .hero.ba{height:auto;min-height:100svh}
-  .hero.ba .hba{left:16px;right:16px;width:auto;top:84px;bottom:auto;height:auto;max-height:none;aspect-ratio:var(--arm,1.2)}
-  .hero.ba .wrap{position:relative;padding-top:calc(84px + (100vw - 32px) / var(--arm,1.2) + 26px)}
-  .hero.ba .shade{background:linear-gradient(0deg,var(--bg) 0%,rgba(8,9,11,.92) 50%,rgba(8,9,11,.6) 100%)}
-}
-@media (max-width:900px){.hero.tall picture{inset:0 0 auto 0;height:74%}.hero.tall picture img{object-position:50% 92%;-webkit-mask:linear-gradient(180deg,#000 70%,transparent);mask:linear-gradient(180deg,#000 70%,transparent)}}
-@media (min-width:901px){
-  .hero.tall picture{display:none}
-  .hero.tall .hblur{display:block;position:absolute;inset:-40px;z-index:-4;background-size:cover;background-position:center;transform:translateZ(0);animation:hfade 2.6s linear both}
-  @keyframes hfade{0%,20%{opacity:0}34%,100%{opacity:1}}
-  .hero.tall .htall{display:block;position:absolute;right:4%;top:0;height:100%;width:auto;max-width:56%;object-fit:contain;z-index:-3;animation:lights 2.6s linear both,settle 9s var(--out) both;
-    -webkit-mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
-  .hero.tall .shade{background:linear-gradient(90deg,rgba(8,9,11,.92) 0%,rgba(8,9,11,.6) 38%,rgba(8,9,11,0) 60%),linear-gradient(0deg,var(--bg) 0%,rgba(8,9,11,0) 26%)}
-}
-.hero picture img{animation:settle 9s var(--out) both}
-@keyframes lights{0%{filter:brightness(0)}7%{filter:brightness(.55)}9%{filter:brightness(.04)}15%{filter:brightness(.7)}17%{filter:brightness(.12)}21%{filter:brightness(.9) saturate(.6)}23%{filter:brightness(.35)}34%,100%{filter:brightness(1)}}
-@keyframes settle{from{transform:scale(1.14)}to{transform:scale(1.02)}}
-.hero .flash{position:absolute;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(120% 60% at 50% -10%,rgba(220,235,255,.55),transparent 60%);opacity:0;animation:flash 2.6s linear both}
-@keyframes flash{7%{opacity:.8}9%{opacity:0}15%{opacity:.9}17%{opacity:.1}21%{opacity:1}34%{opacity:.25}100%{opacity:0}}
-.hero .shade{position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(8,9,11,.94) 0%,rgba(8,9,11,.72) 30%,rgba(8,9,11,.05) 64%),linear-gradient(0deg,var(--bg) 0%,rgba(8,9,11,0) 34%),linear-gradient(180deg,rgba(8,9,11,.7) 0%,rgba(8,9,11,0) 22%)}
-.hero .glare{position:absolute;inset:-20% -60%;z-index:-1;pointer-events:none;background:linear-gradient(108deg,transparent 42%,rgba(255,255,255,.16) 48%,rgba(255,255,255,.04) 50%,transparent 56%);mix-blend-mode:screen;transform:translateX(-70%);animation:glare 2.4s 2.4s var(--ease) both}
-@keyframes glare{99%{transform:translateX(70%);opacity:1}to{transform:translateX(70%);opacity:0;visibility:hidden}}
-.hud{position:absolute;inset:120px 40px 40px;z-index:1;pointer-events:none}
-.hud i{position:absolute;width:30px;height:30px;border:0 solid var(--acc);opacity:0;animation:hud .6s 1.9s var(--out) both}
-.hud i:nth-child(1){left:0;top:0;border-width:2px 0 0 2px}.hud i:nth-child(2){right:0;top:0;border-width:2px 2px 0 0}
-.hud i:nth-child(3){left:0;bottom:0;border-width:0 0 2px 2px}.hud i:nth-child(4){right:0;bottom:0;border-width:0 2px 2px 0}
-@keyframes hud{from{opacity:0;transform:scale(1.6)}to{opacity:1;transform:none}}
-.hud .ruler{position:absolute;right:-2px;top:20%;bottom:20%;width:12px;background:repeating-linear-gradient(180deg,var(--line2) 0 1px,transparent 1px 14px);opacity:0;animation:fade 1s 2.2s both}
-.hud .gps{position:absolute;right:26px;bottom:6px;opacity:0;animation:fade 1s 2.3s both}
-.hud .live{position:absolute;right:0;top:-2px;display:flex;align-items:center;gap:10px;padding:9px 14px;background:rgba(8,9,11,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line2);color:var(--ink);opacity:0;animation:fade .8s 2.4s both;pointer-events:auto}
-.live b{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 0 rgba(61,220,132,.6);animation:ping 1.8s infinite}
-.live.off b{background:var(--mute);animation:none}
-@keyframes ping{70%{box-shadow:0 0 0 9px rgba(61,220,132,0)}}
-@keyframes fade{from{opacity:0}to{opacity:1}}
-.hero .wrap{position:absolute;left:0;right:0;bottom:0;padding-bottom:64px;z-index:2}
-.kick{display:flex;gap:10px 22px;flex-wrap:wrap;margin-bottom:24px}
-.kick span:first-child{color:var(--acc)}
-.hero h1{font-size:min(clamp(78px,13.2vw,230px),calc((min(100vw,1320px) - 80px) * .64 / (var(--L,9) * .57)));margin-bottom:28px}
-.ln{display:block;overflow:hidden;padding-bottom:.04em;margin-bottom:-.04em}
-.ln>span{display:block;animation:up 1.1s var(--out) both}
-.ln:nth-child(1)>span{animation-delay:1.55s}.ln:nth-child(2)>span{animation-delay:1.68s}
-@keyframes up{from{transform:translateY(105%)}to{transform:none}}
-.shine{background:linear-gradient(100deg,var(--ink) 0 40%,#fff 46%,var(--acc) 50%,#fff 54%,var(--ink) 60% 100%);background-size:280% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;animation:up 1.1s var(--out) both,shine 7s 3.2s var(--ease) infinite}
-@keyframes shine{0%{background-position:100% 0}40%,100%{background-position:0 0}}
-.hrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:end}
-.hero .lead{font-size:19px;color:var(--ink2);max-width:30em;margin-bottom:28px}
-.hero .cta{display:flex;flex-wrap:wrap;gap:12px}
-.hq{max-width:330px;border-left:2px solid var(--acc);padding:2px 0 2px 18px}
-.hq p{font:500 19px/1.4 var(--sans)}
-.hq cite{display:block;margin-top:10px;font-style:normal}
-.rise{animation:rise 1s var(--out) both}
-.d1{animation-delay:1.85s}.d2{animation-delay:1.95s}.d3{animation-delay:2.05s}.d4{animation-delay:2.15s}
-@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
-.cue{position:absolute;left:50%;bottom:22px;z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;transform:translateX(-50%);opacity:0;animation:fade 1s 2.8s both}
-.cue i{width:1.5px;height:38px;background:linear-gradient(var(--acc),transparent);animation:cue 1.8s infinite}
-@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-
-/* ===== марки ===== */
-.brands{padding:46px 0 40px;border-bottom:1px solid var(--line);overflow:hidden}
-.brands .lab{display:block;text-align:center;margin-bottom:22px}
-.row{white-space:nowrap;overflow:hidden}
-.row>div{display:inline-flex;align-items:center;gap:40px;padding-right:40px;animation:run 40s linear infinite;will-change:transform}
-.row.rev>div{animation-direction:reverse;animation-duration:46s}
-.row span{font:900 clamp(40px,6.4vw,96px)/1.05 var(--head);font-stretch:78%;text-transform:uppercase}
-.row.rev span{color:transparent;-webkit-text-stroke:1.2px rgba(255,255,255,.35)}
-.row i{width:14px;height:14px;background:var(--acc);transform:rotate(45deg);flex:none}
-@keyframes run{to{transform:translateX(-50%)}}
-@keyframes runpx{to{transform:translate3d(calc(-1 * var(--w)),0,0)}}
-
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.live b{display:inline-block;width:8px;height:8px;border-radius:50%;background:#3ddc84}
+.live.off b{background:var(--mute)}
 /* ===== общие секции ===== */
 section{position:relative}
 .sec{padding:84px 0}  /* 02.11: было 140 — между блоками выходило ~300 px пустоты */
@@ -279,43 +174,12 @@ section{position:relative}
 .send .alt a:hover{color:var(--acc);border-color:var(--acc)}
 
 /* ===== работы: горизонтальная лента ===== */
-.works{overflow:visible;padding:0}
-.works .pin{position:relative;overflow:hidden;padding:84px 0 40px}
-.js-pin .works .pin{height:100vh;display:flex;flex-direction:column;justify-content:center;padding:96px 0 30px}
-.js-pin .shot{width:auto;height:min(58vh,560px)}
-.js-pin .works .pin>.wrap{width:100%}
-.js-wheel .track{cursor:grab}.js-wheel .track.drag{cursor:grabbing;user-select:none}.js-wheel .track img{-webkit-user-drag:none;user-select:none}
-.works .head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:50px}
-.works .head p{color:var(--ink2);max-width:30ch}
-.track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 40px 16px;scrollbar-width:none}
-.track::-webkit-scrollbar{display:none}
-.shot{position:relative;flex:none;width:min(440px,78vw);aspect-ratio:3/4;overflow:hidden;scroll-snap-align:center;background:var(--card)}
-.shot img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--out),filter .8s}
-.shot:hover img{transform:scale(1.06)}
-.shot:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,9,11,.9),rgba(8,9,11,0) 45%)}
-.shot figcaption{position:absolute;left:22px;right:22px;bottom:20px;z-index:1}
-.shot figcaption .lab{color:var(--acc)}
-.shot figcaption b{display:block;margin-top:6px;font:900 34px/.92 var(--head);font-stretch:80%;text-transform:uppercase}
-.shot .n{position:absolute;right:18px;top:16px;z-index:1;font:700 12px var(--head);letter-spacing:.14em;color:var(--ink2)}
-.shot .c{position:absolute;inset:14px;z-index:1;pointer-events:none}
-.shot .c:before,.shot .c:after{content:"";position:absolute;width:16px;height:16px;border:0 solid var(--acc);opacity:0;transition:opacity .4s}
-.shot .c:before{left:0;top:0;border-width:2px 0 0 2px}.shot .c:after{right:0;bottom:0;border-width:0 2px 2px 0}
-.shot:hover .c:before,.shot:hover .c:after{opacity:1}
-.ghost{position:absolute;left:0;top:50%;white-space:nowrap;font:900 22vw/1 var(--head);font-stretch:75%;text-transform:uppercase;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.06);pointer-events:none;transform:translateY(-50%);z-index:-1}
-
 /* ===== история ===== */
 .story .wrap{display:grid;grid-template-columns:.95fr 1.05fr;gap:70px;align-items:center}
 .story h2 em{font-style:normal;color:var(--acc)}
 .sph{position:relative;aspect-ratio:4/5;overflow:hidden}
 .sph img{width:100%;height:100%;object-fit:cover}
 .sph .lab{position:absolute;left:16px;top:16px;background:var(--acc);color:var(--acc-ink);padding:8px 12px}
-.hero h1.l3{font-size:min(clamp(64px,9.2vw,150px),calc((min(100vw,1320px) - 80px) * .64 / (var(--L,9) * .57)))}
-.hero:has(.hq) .cue,.hero:has(.hq) .hud .gps{display:none} /* 04.11: «Листайте» и координаты налезали на подпись под отзывом */
-@media (min-width:901px) and (max-width:1200px){.hq{margin-right:34px}} /* 04.11: уголок рамки задевал подпись отзыва */
-@media (min-width:901px) and (max-height:900px){ /* 04.11: низкие экраны ноутбуков — первый экран влезает по высоте, подпись не заезжает под логотип */
-  .hero h1{font-size:min(clamp(78px,13.2vw,230px),calc((min(100vw,1320px) - 80px) * .64 / (var(--L,9) * .57)),15svh);margin-bottom:18px}
-  .hero h1.l3{font-size:min(clamp(64px,9.2vw,150px),calc((min(100vw,1320px) - 80px) * .64 / (var(--L,9) * .57)),10svh)}
-  .hero .lead{margin-bottom:18px}.hero .wrap{padding-bottom:40px}}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .duo figure{position:relative;background:var(--card);border:1px solid var(--line);padding:22px 18px 18px;text-align:center}
 .duo figure:last-child{border-color:rgba(var(--acc-rgb),.5);background:linear-gradient(180deg,rgba(var(--acc-rgb),.07),transparent)}
@@ -341,7 +205,7 @@ section{position:relative}
 .stp.on .dot{border-color:var(--acc);color:var(--acc-ink);background:var(--acc)}
 .stp h3{font:900 clamp(30px,3vw,44px)/.92 var(--head);font-stretch:80%;text-transform:uppercase;margin-bottom:18px}
 .stp .im{overflow:hidden;aspect-ratio:16/9;margin-bottom:20px}
-.stp .im img{width:100%;height:100%;object-fit:cover;filter:grayscale(.5) contrast(1.1) brightness(.8);transform:scale(1.08);transition:filter 1s,transform 1.6s var(--out)}
+.stp .im img{width:100%;height:100%;object-fit:cover;}
 .stp.on .im img{filter:none;transform:none}
 .stp blockquote{font-size:17.5px;color:var(--ink);max-width:46ch;background:#1c2027;border:1px solid rgba(255,255,255,.12);border-left:3px solid var(--acc);padding:18px 22px}
 .stp cite{display:block;margin-top:10px;font-style:normal}
@@ -354,7 +218,7 @@ section{position:relative}
 .studio .phs{display:grid;gap:18px;grid-template-rows:1fr 1fr}
 .studio .phs .ph{aspect-ratio:4/3}  /* 02.11: вертикальное фото справа раздувало блок до 1250 px, большое фото показывало потолок */
 .studio .ph .lab.top{top:14px;bottom:auto}
-.studio .ph .lab{position:absolute;left:16px;bottom:14px;color:var(--ink);background:rgba(8,9,11,.6);padding:7px 10px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.studio .ph .lab{position:absolute;left:16px;bottom:14px;color:var(--ink);background:rgba(8,9,11,.6);padding:7px 10px;}
 .studio .top2{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:end}
 .card-live{display:flex;align-items:center;gap:12px;padding:14px 18px;border:1px solid var(--line2);font:700 13px/1 var(--head);letter-spacing:.12em;text-transform:uppercase}
 .spec{margin-top:18px;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line2)}
@@ -440,8 +304,7 @@ section{position:relative}
 .final{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
 .final>picture{display:contents}
 .final>img,.final>picture>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-.js .final>img,.js .final>picture>img{filter:brightness(0)}
-.js .final.lit>img,.js .final.lit>picture>img{animation:lights 2.6s linear both}
+
 .final:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(8,9,11,.96) 18%,rgba(8,9,11,.45) 60%,rgba(8,9,11,.6))}
 .final .wrap{width:100%;padding-bottom:70px}
 .final .big{margin:14px 0 40px}
@@ -524,7 +387,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 
 .scar .hl{fill:#e9f1ff;filter:drop-shadow(0 0 8px rgba(255,255,255,.6))}
 .hsp{position:absolute;transform:translate(-50%,-50%);background:none;border:0;padding:0;cursor:pointer;z-index:2;color:var(--ink)}
 .hsp i{display:block;width:22px;height:22px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 6px rgba(var(--acc-rgb),.25),0 0 22px rgba(var(--acc-rgb),.7);transition:transform .3s var(--out)}
-.hsp i:after{content:"";position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:2px solid var(--acc);animation:ping 2.2s infinite}
+.hsp i:after{content:"";position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:2px solid var(--acc);animation:none}
 @keyframes ping{0%{transform:scale(1);opacity:.9}100%{transform:scale(2.6);opacity:0}}
 .hsp span{position:absolute;top:50%;transform:translateY(-50%);white-space:nowrap;font:700 11.5px/1 var(--head);letter-spacing:.12em;text-transform:uppercase;padding:7px 9px;background:rgba(8,9,11,.85);border:1px solid var(--line2)}
 .hsp.r span{left:30px}.hsp.l span{right:30px}
@@ -585,23 +448,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 
   .wrap{padding:0 16px}
   .top .wrap{height:62px}.top .btn{display:none}
   .logo-img{height:58px}.logo i{width:34px;height:34px}.logo b{font-size:18px}.logo small{font-size:9.5px}
-  .hero{min-height:600px}
-  .hero picture img{object-position:50% 78%}
-  .hero .shade{background:linear-gradient(0deg,var(--bg) 0%,rgba(8,9,11,.92) 34%,rgba(8,9,11,.2) 62%,rgba(8,9,11,.55) 100%)}
-  .hud{inset:112px 14px 14px}
-  .hud .ruler,.hud .gps,.hud i:nth-child(3),.hud i:nth-child(4){display:none}
-  .hud .live{font-size:10px;padding:7px 10px;letter-spacing:.1em}
-  .hero .wrap{padding-bottom:96px}
-  .kick{margin-bottom:14px;gap:4px 14px}
-  .hero h1{font-size:min(108px,calc((100vw - 32px) / max(4.3, var(--L,9) * .57)));margin-bottom:18px}
-  .hero h1.l3{font-size:min(92px,calc((100vw - 32px) / max(4.1, var(--L,9) * .57)))}
   .sph{aspect-ratio:4/3}
-  .hrow{grid-template-columns:1fr;gap:20px}
-  .hero .lead{font-size:15.5px;margin-bottom:20px}
-  .hq{display:none}
-  .hero .cta{display:grid;grid-template-columns:1fr 60px;gap:8px}
-  .hero .cta .btn{padding:0 14px}
-  .hero .cta .btn-ghost span{display:none}
+
   .cue{display:none}
   .brands{padding:34px 0 30px}
   .row div{gap:22px;padding-right:22px}.row i{width:10px;height:10px}
@@ -662,7 +510,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 
   .final>img{object-position:50% 70%}.final>picture>img{object-position:30% 60%}
   .fgrid{grid-template-columns:1fr;gap:16px}
   .fgrid .cta{display:grid;grid-template-columns:1fr 1fr}.fgrid .cta .btn:first-child{grid-column:1/-1}
-  .dock{display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:6px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:9px 10px calc(9px + env(safe-area-inset-bottom));background:rgba(8,9,11,.92);border-top:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+  .dock{display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:6px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:9px 10px calc(9px + env(safe-area-inset-bottom));background:rgba(8,9,11,.92);border-top:1px solid var(--line);}
   .dock .btn{min-height:50px;padding:0 6px;font-size:11px;letter-spacing:.08em}
   .wm{font-size:13px;gap:50px 60px}
   .grain{opacity:.05}
@@ -731,84 +579,62 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 
 @media (max-width:760px){.winter h2{font-size:clamp(30px,10.5vw,46px);line-height:.95}.winter .wn{display:block}.winter{padding:44px 0}.winter .wrap{grid-template-columns:minmax(0,1fr);gap:22px}.winter .wpk b{font-size:20px}}
 @media (hover:none){.cur{display:none}}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .final>img,.js .final>picture>img{filter:none}}
-
-/* ===== 13.12 v2: сложные цвета, кейсы, видео ===== */
-.colors{position:relative;padding:96px 0;border-bottom:1px solid var(--line);background:radial-gradient(120% 120% at 85% 0%,rgba(var(--acc-rgb),.14),transparent 60%)}
-.colors h2 em,.cases h2 em{font-style:normal;color:var(--acc)}
-.chd{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:48px}
-.chd p{color:var(--ink2);max-width:44ch}
-.chd h2{margin:0}
-.vgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.vc{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--card)}
-.vc video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.vc:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,9,11,.92),rgba(8,9,11,0) 48%);pointer-events:none}
-.vc figcaption{position:absolute;left:22px;right:22px;bottom:20px;z-index:1}
-.vc figcaption .lab{color:var(--acc)}
-.vc figcaption b{display:block;margin-top:6px;font:900 34px/.92 var(--head);font-stretch:80%;text-transform:uppercase}
-.layers{display:grid;grid-template-columns:minmax(0,.9fr) repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}
-.layers .lt{display:flex;flex-direction:column;justify-content:flex-end;padding:22px;border:1px solid rgba(var(--acc-rgb),.4);background:rgba(var(--acc-rgb),.06)}
-.layers .lt .lab{color:var(--acc)}
-.layers .lt b{display:block;margin-top:8px;font:900 26px/.95 var(--head);font-stretch:80%;text-transform:uppercase}
-.layers figure{position:relative;aspect-ratio:4/3;overflow:hidden}
-.layers img{width:100%;height:100%;object-fit:cover}
-.layers figure span{position:absolute;left:12px;top:12px;padding:6px 9px;background:var(--acc);color:var(--acc-ink);font:800 12px/1 var(--head);letter-spacing:.12em}
-.cta2{margin-top:36px}
-.cases{padding:96px 0;border-bottom:1px solid var(--line)}
-.cgrid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
-.case{background:var(--card);border:1px solid var(--line);min-width:0}
-.case .cv{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000}
-.case .cv video{width:100%;height:100%;object-fit:cover;display:block}
-.case .cb{padding:22px 22px 24px}
-.case .cb>.lab{color:var(--acc)}
-.case h3{font:900 34px/.92 var(--head);font-stretch:80%;text-transform:uppercase;margin:8px 0 18px}
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.steps figure{position:relative;aspect-ratio:4/3;overflow:hidden}
-.steps img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--out)}
-.steps figure:hover img{transform:scale(1.06)}
-.steps figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 9px 8px;background:linear-gradient(0deg,rgba(8,9,11,.92),transparent);font:600 10.5px/1.2 var(--head);letter-spacing:.1em;text-transform:uppercase}
-.steps figcaption b{color:var(--acc);margin-right:6px}
-.shot video{width:100%;height:100%;object-fit:cover;display:block}
-@media (max-width:900px){
-  .colors,.cases{padding:64px 0}
-  .chd{grid-template-columns:minmax(0,1fr);gap:14px;margin-bottom:30px}
-  .vgrid{grid-template-columns:minmax(0,1fr);gap:14px}.vc{aspect-ratio:16/11}
-  .layers{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.layers .lt{grid-column:1/-1;padding:16px}
-  .cgrid2{grid-template-columns:minmax(0,1fr);gap:16px}
-  .case .cb{padding:18px 16px 20px}.case h3{font-size:28px}
-  .steps{gap:6px}.steps figcaption{font-size:9.5px;letter-spacing:.06em;padding:18px 6px 6px}.steps figcaption b{display:block;margin:0 0 2px}
-}
 </style>
+<link rel="stylesheet" href="studio.css">
 </head>
 <body>
-<div class="grain" aria-hidden="true"></div>
+
 <header class="top"><div class="wrap">
-<a class="logo" href="#" aria-label="Car Paint Studio, студия покраски автомобилей"><img class="logo-img" src="img/logo.png" alt="Car Paint Studio" width="900" height="470"></a>
-<nav class="nav"><a href="#diag">Повреждения</a><a href="#cfg">Расчёт</a><a href="#works">Работы</a><a href="#cases">Кейсы</a><a href="#colors">Цвета</a><a href="#contacts">Контакты</a></nav>
+<a class="logo" href="#" aria-label="Car Paint Studio, студия покраски автомобилей"><img class="logo-img" src="img/studio.webp" alt="Car Paint Studio" width="900" height="470"></a>
+<nav class="nav" id="navigation">
+<a href="#colors">Цвета</a><a href="#diag">Повреждения</a><a href="#cases">Кейсы</a>
+<a href="#works">Работы</a><a href="#voices">Отзывы</a><a href="#contacts">Контакты</a></nav>
+<button type="button" class="menu" aria-controls="navigation" aria-expanded="false">Меню</button>
 <a class="btn btn-acc" href="#cfg">Рассчитать</a></div></header><main>
-<section class="hero"><picture><source media="(max-width:700px)" srcset="img/v2_hero_m.jpg"><img src="img/v2_hero_d.jpg" alt="Цех Car Paint Studio в Электростали" width="1600" height="900"></picture><div class="flash"></div><div class="shade"></div><div class="glare"></div>
-<div class="hud" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="ruler"></span><span class="gps lab">N 55.7930° · E 38.4619°</span><span class="live lab"><b></b><span>пн–пт 9–19, сб–вс 10–15</span></span></div>
+<section class="hero">
+<picture><source media="(max-width: 760px)" srcset="img/camaro-mobile.webp">
+<img src="img/camaro.webp" alt="Белый Chevrolet Camaro в цеху Car Paint Studio" fetchpriority="high" width="1280" height="960"></picture>
 <div class="wrap">
-<div class="kick lab rise d1"><span>Покраска авто в Электростали</span><span>Рабочая ул., 31, стр. 1</span></div>
-<h1 class="H" style="--L:18"><span class="ln"><span class="shine">Покраска</span></span><span class="ln"><span class="shine">и кузовной ремонт.</span></span></h1>
-<div class="hrow"><div><p class="lead rise d2">Покраска, кузовной ремонт, полировка. Рабочая ул. — пн–пт 09–19, сб–вс 10–15.</p>
-<div class="cta rise d3"><a class="btn btn-acc" href="#diag">Посчитать ремонт <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-ghost" href="tel:+79295789664" aria-label="Позвонить"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>+7 929 578-96-64</span></a></div></div>
-<blockquote class="hq rise d4"><p>«Машину не узнал, честно!»</p><cite class="lab">Сергей К. · ★ 4,9 · 37 отзывов</cite></blockquote></div>
-</div><div class="cue lab"><span>Листайте</span><i></i></div></section>
-<div class="brands" aria-label="Марки машин из фото и отзывов"><span class="lab">Уже были в боксе</span><div class="row"><div><span>Mercedes</span><i></i><span>BMW</span><i></i><span>Maserati</span><i></i><span>Hummer</span><i></i><span>Volvo</span><i></i><span>Mini</span><i></i><span>Mercedes</span><i></i><span>BMW</span><i></i><span>Maserati</span><i></i><span>Hummer</span><i></i><span>Volvo</span><i></i><span>Mini</span><i></i></div></div><div class="row rev"><div><span>Audi</span><i></i><span>Mazda</span><i></i><span>Mitsubishi</span><i></i><span>Chrysler</span><i></i><span>Chevrolet</span><i></i><span>Kia</span><i></i><span>Audi</span><i></i><span>Mazda</span><i></i><span>Mitsubishi</span><i></i><span>Chrysler</span><i></i><span>Chevrolet</span><i></i><span>Kia</span><i></i></div></div></div>
-<section class="colors" id="colors"><div class="wrap">
-<div class="chd"><div class="rv"><span class="tag lab"><b>Сложные цвета</b> · снято в цеху</span><h2 class="H mid">Трёхслойка <br><em>и перламутр</em></h2></div>
-<p class="rv">Трёхслойные и перламутровые цвета кладут в несколько слоёв, и от каждого слоя меняется оттенок. Так это выглядит у нас в камере.</p></div>
-<div class="vgrid">
-<figure class="vc rv"><video data-auto muted loop playsinline preload="none" poster="vid/v1.jpg" aria-label="BMW X5, трёхслойка"><source src="vid/v1.mp4" type="video/mp4"></video><figcaption><span class="lab">BMW X5</span><b>Трёхслойка</b></figcaption></figure>
-<figure class="vc rv"><video data-auto muted loop playsinline preload="none" poster="vid/v13.jpg" aria-label="Mitsubishi Outlander, белый перламутр"><source src="vid/v13.mp4" type="video/mp4"></video><figcaption><span class="lab">Mitsubishi Outlander</span><b>Белый перламутр</b></figcaption></figure>
-<figure class="vc rv"><video data-auto muted loop playsinline preload="none" poster="vid/v25.jpg" aria-label="Mazda, сложный цвет"><source src="vid/v25.mp4" type="video/mp4"></video><figcaption><span class="lab">Mazda</span><b>Сложный цвет</b></figcaption></figure>
+<div class="location lab">Электросталь <span>Рабочая ул., 31, стр. 1</span></div>
+<h1 class="H">Покраска<br>и кузовной<br><span class="acc">ремонт</span></h1>
+<p>Подбор цвета, покраска деталей, полировка и восстановление кузова после ДТП.</p>
+<div class="actions"><a class="btn btn-acc" href="#diag">Посчитать ремонт <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="show-work" href="#cases"><i></i>Смотреть работы</a></div>
 </div>
-<div class="layers rv"><div class="lt"><span class="lab">Mazda · сложный цвет</span><b>Деталь от слоя к слою</b></div>
-<figure><img src="img/c101.jpg" alt="Mazda, первый слой" loading="lazy" width="1280" height="960"><span>01</span></figure>
-<figure><img src="img/c102.jpg" alt="Mazda, второй слой" loading="lazy" width="1280" height="960"><span>02</span></figure>
-<figure><img src="img/c103.jpg" alt="Mazda, третий слой" loading="lazy" width="1280" height="960"><span>03</span></figure></div>
-<div class="cta2 rv"><a class="btn btn-acc" href="#cfg">Посчитать покраску <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+<div class="hero-foot wrap">
+<a href="#voices"><strong>★ 4,9</strong> 37 отзывов на Яндекс Картах</a>
+<span class="live"><b></b><span>Пн–пт 9–19, сб–вс 10–15</span></span>
+<a href="tel:+79295789664">+7 929 578-96-64</a>
 </div></section>
+<section class="colors sec" id="colors"><div class="wrap">
+<div class="chd"><div><span class="tag lab"><b>Сложные цвета</b></span>
+<h2 class="H mid">Три слоя<br><span class="acc">и перламутр</span></h2></div>
+<p>Оттенок меняется с каждым слоем. На фото крыла Mazda видно, как появляется глубина красного, а на видео — как цвет играет на свету.</p></div>
+<div class="films">
+<button class="film" type="button" data-film="vid/v25.mp4" aria-label="Смотреть видео — Mazda, Глубокий красный">
+    <img loading="lazy" src="vid/v25.jpg" width="848" height="464" alt="">
+    <span class="play"></span><span class="duration">0:08</span>
+    <span class="caption"><small>Mazda</small>Глубокий красный</span></button>
+<button class="film" type="button" data-film="vid/v1.mp4" aria-label="Смотреть видео — BMW X5, Трёхслойная окраска">
+    <img loading="lazy" src="vid/v1.jpg" width="848" height="464" alt="">
+    <span class="play"></span><span class="duration">0:08</span>
+    <span class="caption"><small>BMW X5</small>Трёхслойная окраска</span></button>
+<button class="film" type="button" data-film="vid/v13.mp4" aria-label="Смотреть видео — Mitsubishi Outlander, Белый перламутр">
+    <img loading="lazy" src="vid/v13.jpg" width="848" height="464" alt="">
+    <span class="play"></span><span class="duration">0:08</span>
+    <span class="caption"><small>Mitsubishi Outlander</small>Белый перламутр</span></button>
+</div>
+<div class="layers">
+<button type="button" class="photo" aria-label="Увеличить — Mazda · Первый слой">
+    <img src="img/c101.webp" data-full="img/c101.jpg?v=2" loading="lazy" alt="Mazda · Первый слой" width="1080" height="810">
+    <span class="caption"><small>Mazda</small>Первый слой</span></button>
+<button type="button" class="photo" aria-label="Увеличить — Mazda · Второй слой">
+    <img src="img/c102.webp" data-full="img/c102.jpg?v=2" loading="lazy" alt="Mazda · Второй слой" width="1080" height="810">
+    <span class="caption"><small>Mazda</small>Второй слой</span></button>
+<button type="button" class="photo" aria-label="Увеличить — Mazda · Третий слой">
+    <img src="img/c103.webp" data-full="img/c103.jpg?v=2" loading="lazy" alt="Mazda · Третий слой" width="1080" height="810">
+    <span class="caption"><small>Mazda</small>Третий слой</span></button>
+</div></div></section>
 <section class="diag sec" id="diag"><div class="wrap">
 <div class="head"><div><span class="tag lab"><b>Что повреждено</b> · по прайсу сервиса</span><h2 class="H big">Покажите, <br><span class="acc">где помято</span></h2></div>
 <p class="rv">Нажмите на деталь: увидите работы и цены из прайса. Нужное — плюсиком в заказ-наряд.</p></div>
@@ -848,43 +674,121 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 
 <div class="send"><a class="btn btn-acc" id="sendTg" href="https://t.me/+79295789664" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11l6 2 2 6 3-4 5 4z"/><path d="m9 13 8-6"/></svg> Отправить наряд в Telegram</a>
 <div class="alt"><a id="sendWa" href="https://wa.me/79295789664" target="_blank" rel="noopener">WhatsApp</a><a href="tel:+79295789664">Позвонить</a></div></div></div>
 </form></div></section>
-<section class="cases" id="cases"><div class="wrap">
-<div class="chd"><div class="rv"><span class="tag lab"><b>Кейсы</b> · фото и видео из цеха</span><h2 class="H mid">Как идёт <br><em>работа</em></h2></div>
-<p class="rv">Не картинки из интернета: всё снято у нас на Рабочей, 31. Каждая машина от подготовки до камеры.</p></div>
-<div class="cgrid2">
-<article class="case rv"><div class="cv"><video data-auto muted loop playsinline preload="none" poster="vid/v17.jpg" aria-label="Mercedes GL"><source src="vid/v17.mp4" type="video/mp4"></video></div><div class="cb"><span class="lab">Двери · белый</span><h3>Mercedes GL</h3><div class="steps"><figure><img src="img/c33.jpg" alt="Mercedes GL: Подготовка" loading="lazy" width="1280" height="960"><figcaption><b>01</b>Подготовка</figcaption></figure><figure><img src="img/c35.jpg" alt="Mercedes GL: Грунт" loading="lazy" width="1280" height="960"><figcaption><b>02</b>Грунт</figcaption></figure><figure><img src="img/c37.jpg" alt="Mercedes GL: Цвет" loading="lazy" width="1280" height="960"><figcaption><b>03</b>Цвет</figcaption></figure></div></div></article>
-<article class="case rv"><div class="cv"><video data-auto muted loop playsinline preload="none" poster="vid/v7.jpg" aria-label="Volvo XC60"><source src="vid/v7.mp4" type="video/mp4"></video></div><div class="cb"><span class="lab">Борт · кузовной ремонт</span><h3>Volvo XC60</h3><div class="steps"><figure><img src="img/c10.jpg" alt="Volvo XC60: Шлифовка" loading="lazy" width="1280" height="960"><figcaption><b>01</b>Шлифовка</figcaption></figure><figure><img src="img/c11.jpg" alt="Volvo XC60: Выравнивание" loading="lazy" width="1280" height="960"><figcaption><b>02</b>Выравнивание</figcaption></figure><figure><img src="img/c14.jpg" alt="Volvo XC60: В камере" loading="lazy" width="1280" height="960"><figcaption><b>03</b>В камере</figcaption></figure></div></div></article>
-<article class="case rv"><div class="cv"><video data-auto muted loop playsinline preload="none" poster="vid/v6.jpg" aria-label="Kia Rio"><source src="vid/v6.mp4" type="video/mp4"></video></div><div class="cb"><span class="lab">Двери и крыло</span><h3>Kia Rio</h3><div class="steps"><figure><img src="img/c5.jpg" alt="Kia Rio: Маскировка" loading="lazy" width="1280" height="960"><figcaption><b>01</b>Маскировка</figcaption></figure><figure><img src="img/c7.jpg" alt="Kia Rio: Детали на стойках" loading="lazy" width="1280" height="960"><figcaption><b>02</b>Детали на стойках</figcaption></figure><figure><img src="img/c9.jpg" alt="Kia Rio: Покраска" loading="lazy" width="1280" height="960"><figcaption><b>03</b>Покраска</figcaption></figure></div></div></article>
-<article class="case rv"><div class="cv"><video data-auto muted loop playsinline preload="none" poster="vid/v10.jpg" aria-label="Ford Focus"><source src="vid/v10.mp4" type="video/mp4"></video></div><div class="cb"><span class="lab">Бампер и задняя часть</span><h3>Ford Focus</h3><div class="steps"><figure><img src="img/c18.jpg" alt="Ford Focus: Маскировка" loading="lazy" width="1280" height="960"><figcaption><b>01</b>Маскировка</figcaption></figure><figure><img src="img/c17.jpg" alt="Ford Focus: Бампер на стойке" loading="lazy" width="1280" height="960"><figcaption><b>02</b>Бампер на стойке</figcaption></figure><figure><img src="img/c19.jpg" alt="Ford Focus: В камере" loading="lazy" width="1280" height="960"><figcaption><b>03</b>В камере</figcaption></figure></div></div></article>
-</div></div></section>
-<section class="works sec" id="works"><div class="pin"><div class="ghost" aria-hidden="true">Maserati · Hummer · Camaro · Mercedes · Mini</div>
-<div class="wrap"><div class="head"><div><span class="tag lab"><b>Работы</b> · фото из цеха</span><h2 class="H big">Машины <br>наших клиентов</h2></div><p>От Kia до Maserati и Hummer. Листайте дальше.</p></div></div>
-<div class="swipe lab"><i></i>Листайте <span>12 машин</span></div><div class="track"><figure class="shot"><span class="c"></span><span class="n">01/12</span><video data-auto muted loop playsinline preload="none" poster="vid/v20.jpg" aria-label="Maserati"><source src="vid/v20.mp4" type="video/mp4"></video><figcaption><span class="lab">Премиум</span><b>Maserati</b></figcaption></figure><figure class="shot"><span class="c"></span><span class="n">02/12</span><img src="img/c107.jpg" alt="Hummer H2 в цеху Car Paint Studio" loading="lazy" width="1280" height="960"><figcaption><span class="lab">Внедорожник</span><b>Hummer H2</b></figcaption></figure><figure class="shot"><span class="c"></span><span class="n">03/12</span><img src="img/c71.jpg" alt="Mercedes S-класс в цеху Car Paint Studio" loading="lazy" width="1280" height="960"><figcaption><span class="lab">Седан</span><b>Mercedes S-класс</b></figcaption></figure><figure class="shot"><span class="c"></span><span class="n">04/12</span><img src="img/c48.jpg" alt="Mercedes GLE в цеху Car Paint Studio" loading="lazy" width="1280" height="960"><figcaption><span class="lab">Купе-кроссовер</span><b>Mercedes GLE</b></figcaption></figure><figure class="shot"><span class="c"></span><span class="n">05/12</span><video data-auto muted loop playsinline preload="none" poster="vid/v3.jpg" aria-label="Chrysler Intrepid"><source src="vid/v3.mp4" type="video/mp4"></video><figcaption><span class="lab">Редкий автомобиль</span><b>Chrysler Intrepid</b></figcaption></figure><figure class="shot"><span class="c"></span><span class="n">06/12</span><img src="img/c39.jpg" alt="Mini Cooper в цеху Car Paint Studio" loading="lazy" width="1280" height="960"><figcaption><span class="lab">Хэтчбек</span><b>Mini Cooper</b></figcaption></figure><figure class="shot"><span class="c"></span><span class="n">07/12</span><img src="img/c111.jpg" alt="Chevrolet Camaro в цеху Car Paint Studio" loading="lazy" width="1280" height="960"><figcaption><span class="lab">Спорткар</span><b>Chevrolet Camaro</b></figcaption></figure><figure class="shot"><span class="c"></span><span class="n">08/12</span><img src="img/c109.jpg" alt="Audi TT в цеху Car Paint Studio" loading="lazy" width="1280" height="960"><figcaption><span class="lab">Родстер</span><b>Audi TT</b></figcaption></figure><figure class="shot"><span class="c"></span><span class="n">09/12</span><img src="img/c50.jpg" alt="Volvo XC90 в цеху Car Paint Studio" loading="lazy" width="1280" height="960"><figcaption><span class="lab">Кроссовер</span><b>Volvo XC90</b></figcaption></figure><figure class="shot"><span class="c"></span><span class="n">10/12</span><img src="img/c100.jpg" alt="Mazda 6 в цеху Car Paint Studio" loading="lazy" width="1280" height="960"><figcaption><span class="lab">Седан</span><b>Mazda 6</b></figcaption></figure><figure class="shot"><span class="c"></span><span class="n">11/12</span><img src="img/c91.jpg" alt="Volkswagen Tiguan в цеху Car Paint Studio" loading="lazy" width="1280" height="960"><figcaption><span class="lab">Кроссовер</span><b>Volkswagen Tiguan</b></figcaption></figure><figure class="shot"><span class="c"></span><span class="n">12/12</span><img src="img/c98.jpg" alt="Audi A3 в цеху Car Paint Studio" loading="lazy" width="1280" height="960"><figcaption><span class="lab">Седан</span><b>Audi A3</b></figcaption></figure></div></div></section>
+<section class="cases sec" id="cases"><div class="wrap">
+<span class="tag lab"><b>Кейсы</b></span>
+<h2 class="H mid">Этапы <span class="acc">ремонта</span></h2>
+<div class="models" role="group" aria-label="Выберите машину">
+<button type="button" aria-controls="case-v17" aria-pressed="true">Mercedes GL</button>
+<button type="button" aria-controls="case-v7" aria-pressed="false">Volvo XC60</button>
+<button type="button" aria-controls="case-v6" aria-pressed="false">Kia Rio</button>
+<button type="button" aria-controls="case-v10" aria-pressed="false">Ford Focus</button>
+</div>
+<article class="case" id="case-v17">
+    <button class="film" type="button" data-film="vid/v17.mp4" aria-label="Смотреть видео — Mercedes GL, Покраска дверей">
+    <img loading="lazy" src="vid/v17.jpg" width="848" height="464" alt="">
+    <span class="play"></span><span class="duration">0:08</span>
+    <span class="caption"><small>Mercedes GL</small>Покраска дверей</span></button>
+    <div class="steps"><button type="button" class="photo" aria-label="Увеличить — Mercedes GL · Подготовка">
+    <img src="img/c33.webp" data-full="img/c33.jpg?v=2" loading="lazy" alt="Mercedes GL · Подготовка" width="1080" height="810">
+    <span class="caption"><small>01</small>Подготовка</span></button><button type="button" class="photo" aria-label="Увеличить — Mercedes GL · Грунт">
+    <img src="img/c35.webp" data-full="img/c35.jpg?v=2" loading="lazy" alt="Mercedes GL · Грунт" width="1080" height="810">
+    <span class="caption"><small>02</small>Грунт</span></button><button type="button" class="photo" aria-label="Увеличить — Mercedes GL · Цвет">
+    <img src="img/c37.webp" data-full="img/c37.jpg?v=2" loading="lazy" alt="Mercedes GL · Цвет" width="1080" height="810">
+    <span class="caption"><small>03</small>Цвет</span></button></div></article>
+<article class="case" id="case-v7">
+    <button class="film" type="button" data-film="vid/v7.mp4" aria-label="Смотреть видео — Volvo XC60, Ремонт боковины">
+    <img loading="lazy" src="vid/v7.jpg" width="848" height="464" alt="">
+    <span class="play"></span><span class="duration">0:08</span>
+    <span class="caption"><small>Volvo XC60</small>Ремонт боковины</span></button>
+    <div class="steps"><button type="button" class="photo" aria-label="Увеличить — Volvo XC60 · Шлифовка">
+    <img src="img/c10.webp" data-full="img/c10.jpg?v=2" loading="lazy" alt="Volvo XC60 · Шлифовка" width="1080" height="810">
+    <span class="caption"><small>01</small>Шлифовка</span></button><button type="button" class="photo" aria-label="Увеличить — Volvo XC60 · Выравнивание">
+    <img src="img/c11.webp" data-full="img/c11.jpg?v=2" loading="lazy" alt="Volvo XC60 · Выравнивание" width="1080" height="810">
+    <span class="caption"><small>02</small>Выравнивание</span></button><button type="button" class="photo" aria-label="Увеличить — Volvo XC60 · В камере">
+    <img src="img/c14.webp" data-full="img/c14.jpg?v=2" loading="lazy" alt="Volvo XC60 · В камере" width="1080" height="810">
+    <span class="caption"><small>03</small>В камере</span></button></div></article>
+<article class="case" id="case-v6">
+    <button class="film" type="button" data-film="vid/v6.mp4" aria-label="Смотреть видео — Kia Rio, Двери и крыло">
+    <img loading="lazy" src="vid/v6.jpg" width="848" height="464" alt="">
+    <span class="play"></span><span class="duration">0:08</span>
+    <span class="caption"><small>Kia Rio</small>Двери и крыло</span></button>
+    <div class="steps"><button type="button" class="photo" aria-label="Увеличить — Kia Rio · Маскировка">
+    <img src="img/c5.webp" data-full="img/c5.jpg?v=2" loading="lazy" alt="Kia Rio · Маскировка" width="1080" height="810">
+    <span class="caption"><small>01</small>Маскировка</span></button><button type="button" class="photo" aria-label="Увеличить — Kia Rio · Детали на стойках">
+    <img src="img/c7.webp" data-full="img/c7.jpg?v=2" loading="lazy" alt="Kia Rio · Детали на стойках" width="1080" height="810">
+    <span class="caption"><small>02</small>Детали на стойках</span></button><button type="button" class="photo" aria-label="Увеличить — Kia Rio · Покраска">
+    <img src="img/c9.webp" data-full="img/c9.jpg?v=2" loading="lazy" alt="Kia Rio · Покраска" width="1080" height="628">
+    <span class="caption"><small>03</small>Покраска</span></button></div></article>
+<article class="case" id="case-v10">
+    <button class="film" type="button" data-film="vid/v10.mp4" aria-label="Смотреть видео — Ford Focus, Бампер и задняя часть">
+    <img loading="lazy" src="vid/v10.jpg" width="848" height="464" alt="">
+    <span class="play"></span><span class="duration">0:08</span>
+    <span class="caption"><small>Ford Focus</small>Бампер и задняя часть</span></button>
+    <div class="steps"><button type="button" class="photo" aria-label="Увеличить — Ford Focus · Маскировка">
+    <img src="img/c18.webp" data-full="img/c18.jpg?v=2" loading="lazy" alt="Ford Focus · Маскировка" width="1080" height="810">
+    <span class="caption"><small>01</small>Маскировка</span></button><button type="button" class="photo" aria-label="Увеличить — Ford Focus · Бампер на стойке">
+    <img src="img/c17.webp" data-full="img/c17.jpg?v=2" loading="lazy" alt="Ford Focus · Бампер на стойке" width="1080" height="810">
+    <span class="caption"><small>02</small>Бампер на стойке</span></button><button type="button" class="photo" aria-label="Увеличить — Ford Focus · В камере">
+    <img src="img/c19.webp" data-full="img/c19.jpg?v=2" loading="lazy" alt="Ford Focus · В камере" width="1080" height="810">
+    <span class="caption"><small>03</small>В камере</span></button></div></article>
+</div></section><section class="works sec" id="works">
+<div class="wrap"><div class="work-head"><div>
+<span class="tag lab"><b>Работы</b> · фото и видео из цеха</span>
+<h2 class="H mid">Машины<br>наших клиентов</h2></div>
+<div class="browse"><button type="button" aria-label="Предыдущая машина"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+<button type="button" aria-label="Следующая машина"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div></div>
+<div class="track" tabindex="0" aria-label="Галерея автомобилей"><figure class="shot"><button class="film" type="button" data-film="vid/v20.mp4" aria-label="Смотреть видео — Премиум, Maserati">
+    <img loading="lazy" src="vid/v20.jpg" width="848" height="464" alt="">
+    <span class="play"></span><span class="duration">0:05</span>
+    <span class="caption"><small>Премиум</small>Maserati</span></button></figure><figure class="shot"><button type="button" class="photo" aria-label="Увеличить — Hummer H2">
+    <img src="img/c107.webp" data-full="img/c107.jpg?v=2" loading="lazy" alt="Hummer H2" width="1080" height="810">
+    <span class="caption"><small>Внедорожник</small>Hummer H2</span></button></figure><figure class="shot"><button type="button" class="photo" aria-label="Увеличить — Mercedes S-класс">
+    <img src="img/c71.webp" data-full="img/c71.jpg?v=2" loading="lazy" alt="Mercedes S-класс" width="1080" height="810">
+    <span class="caption"><small>Седан</small>Mercedes S-класс</span></button></figure><figure class="shot"><button type="button" class="photo" aria-label="Увеличить — Mercedes GLE">
+    <img src="img/c48.webp" data-full="img/c48.jpg?v=2" loading="lazy" alt="Mercedes GLE" width="1080" height="810">
+    <span class="caption"><small>Купе-кроссовер</small>Mercedes GLE</span></button></figure><figure class="shot"><button class="film" type="button" data-film="vid/v3.mp4" aria-label="Смотреть видео — Редкий автомобиль, Chrysler Intrepid">
+    <img loading="lazy" src="vid/v3.jpg" width="848" height="464" alt="">
+    <span class="play"></span><span class="duration">0:06</span>
+    <span class="caption"><small>Редкий автомобиль</small>Chrysler Intrepid</span></button></figure><figure class="shot"><button type="button" class="photo" aria-label="Увеличить — Mini Cooper">
+    <img src="img/c39.webp" data-full="img/c39.jpg?v=2" loading="lazy" alt="Mini Cooper" width="1080" height="810">
+    <span class="caption"><small>Хэтчбек</small>Mini Cooper</span></button></figure><figure class="shot"><button type="button" class="photo" aria-label="Увеличить — Chevrolet Camaro">
+    <img src="img/c111.webp" data-full="img/c111.jpg?v=2" loading="lazy" alt="Chevrolet Camaro" width="1080" height="810">
+    <span class="caption"><small>Спорткар</small>Chevrolet Camaro</span></button></figure><figure class="shot"><button type="button" class="photo" aria-label="Увеличить — Audi TT">
+    <img src="img/c109.webp" data-full="img/c109.jpg?v=2" loading="lazy" alt="Audi TT" width="1080" height="810">
+    <span class="caption"><small>Родстер</small>Audi TT</span></button></figure><figure class="shot"><button type="button" class="photo" aria-label="Увеличить — Volvo XC90">
+    <img src="img/c50.webp" data-full="img/c50.jpg?v=2" loading="lazy" alt="Volvo XC90" width="1080" height="810">
+    <span class="caption"><small>Кроссовер</small>Volvo XC90</span></button></figure><figure class="shot"><button type="button" class="photo" aria-label="Увеличить — Mazda 6">
+    <img src="img/c100.webp" data-full="img/c100.jpg?v=2" loading="lazy" alt="Mazda 6" width="1080" height="810">
+    <span class="caption"><small>Седан</small>Mazda 6</span></button></figure><figure class="shot"><button type="button" class="photo" aria-label="Увеличить — Volkswagen Tiguan">
+    <img src="img/c91.webp" data-full="img/c91.jpg?v=2" loading="lazy" alt="Volkswagen Tiguan" width="1080" height="810">
+    <span class="caption"><small>Кроссовер</small>Volkswagen Tiguan</span></button></figure><figure class="shot"><button type="button" class="photo" aria-label="Увеличить — Audi A3">
+    <img src="img/c98.webp" data-full="img/c98.jpg?v=2" loading="lazy" alt="Audi A3" width="1080" height="810">
+    <span class="caption"><small>Седан</small>Audi A3</span></button></figure></div></section>
 <section class="story sec"><div class="wrap">
 <div class="sph rv"><img src="img/p004.jpg" alt="Студия покраски автомобилей" loading="lazy" width="1280" height="960"><span class="lab">Из отзывов</span></div>
 <div class="rv"><span class="tag lab"><b>Из отзывов</b> · Яндекс Карты</span><h2 class="H mid">Через 6 дней <br><em>как новая</em></h2><p>Клиентка отдала машину после ДТП, а через 6 дней её пригласили забрать.</p>
 <blockquote>буквально через 6 дней меня пригласили её забрать</blockquote><div class="who lab">Наталья М., отзыв на Яндекс Картах</div>
 <a class="btn btn-acc" href="#cfg">Записаться <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></section>
 <section class="how sec" id="how"><div class="wrap"><div class="side"><span class="tag lab"><b>Процесс</b></span><h2 class="H big">Как это <br>устроено</h2><p>Не наши обещания, а слова клиентов из отзывов на Яндекс Картах.</p></div>
-<div class="tl"><span class="bar"></span><article class="stp"><span class="dot">01</span><h3>Фотоотчёт и сроки</h3><div class="im"><img src="img/c92.jpg" alt="Фотоотчёт и сроки" loading="lazy" width="1280" height="960"></div><blockquote>«Высокопрофессиональный подход, регулярный фотоотчет, сжатые сроки»<cite class="lab">Сергей К., отзыв на Яндекс Картах</cite></blockquote></article><article class="stp"><span class="dot">02</span><h3>Восстановили, не меняли</h3><div class="im"><img src="img/c30.jpg" alt="Восстановили, не меняли" loading="lazy" width="1024" height="768"></div><blockquote>«ребята сказали попробуют восстановить мой»<cite class="lab">Илья Поляков, отзыв на Яндекс Картах</cite></blockquote></article><article class="stp"><span class="dot">03</span><h3>Диагностика</h3><div class="im"><img src="img/c44.jpg" alt="Диагностика" loading="lazy" width="1024" height="768"></div><blockquote>«Приехал, все осмотрели и записали на детальную диагностику»<cite class="lab">Иван Живых, отзыв на Яндекс Картах</cite></blockquote></article></div></div></section>
+<div class="tl"><span class="bar"></span><article class="stp"><span class="dot">01</span><h3>Фотоотчёт и сроки</h3><div class="im"><img src="img/c92.webp" alt="Фотоотчёт и сроки" loading="lazy" width="1280" height="960"></div><blockquote>«Высокопрофессиональный подход, регулярный фотоотчет, сжатые сроки»<cite class="lab">Сергей К., отзыв на Яндекс Картах</cite></blockquote></article><article class="stp"><span class="dot">02</span><h3>Восстановили, не меняли</h3><div class="im"><img src="img/c30.webp" alt="Восстановили, не меняли" loading="lazy" width="1024" height="768"></div><blockquote>«ребята сказали попробуют восстановить мой»<cite class="lab">Илья Поляков, отзыв на Яндекс Картах</cite></blockquote></article><article class="stp"><span class="dot">03</span><h3>Диагностика</h3><div class="im"><img src="img/c44.webp" alt="Диагностика" loading="lazy" width="1024" height="768"></div><blockquote>«Приехал, все осмотрели и записали на детальную диагностику»<cite class="lab">Иван Живых, отзыв на Яндекс Картах</cite></blockquote></article></div></div></section>
 <section class="studio sec"><div class="wrap">
 <div class="top2"><div><span class="tag lab"><b>Сервис</b> · Рабочая ул., 31, стр. 1</span><h2 class="H big">Студия <br>в Электростали</h2></div><div class="card-live"><span class="live lab"><b></b><span>пн–пт 9–19, сб–вс 10–15</span></span></div></div>
-<div class="grid"><div class="ph big wipe"><img src="img/c69.jpg" alt="Окрасочная камера Car Paint Studio" loading="lazy" width="1280" height="960"><span class="lab">Окрасочная камера</span></div><div class="phs"><div class="ph wipe"><img src="img/c94.jpg" alt="Цех Car Paint Studio" loading="lazy" width="1280" height="960"><span class="lab">Цех</span></div><div class="ph wipe"><img src="img/c113.jpg" alt="Шлифовальные посты" loading="lazy" width="1280" height="960"><span class="lab">Шлифовка</span></div></div></div>
-<dl class="spec rv"><div><dt class="lab">Рейтинг</dt><dd>4,9 ★ · 64 оценок</dd></div><div><dt class="lab">Адрес</dt><dd>Рабочая ул., 31, стр. 1</dd></div><div><dt class="lab">Часы</dt><dd>Пн–пт 9:00–19:00, сб–вс 10:00–15:00</dd></div><div><dt class="lab">Оплата</dt><dd>Наличными, оплата картой, банковским переводом, безналичная</dd></div><div><dt class="lab">Режим</dt><dd>пн–пт 09–19, сб–вс 10–15</dd></div></dl></div></section>
+<div class="grid"><div class="ph big wipe"><img src="img/c69.webp" alt="Окрасочная камера Car Paint Studio" loading="lazy" width="1280" height="960"><span class="lab">Окрасочная камера</span></div><div class="phs"><div class="ph wipe"><img src="img/c94.webp" alt="Цех Car Paint Studio" loading="lazy" width="1280" height="960"><span class="lab">Цех</span></div><div class="ph wipe"><img src="img/c113.webp" alt="Шлифовальные посты" loading="lazy" width="1280" height="960"><span class="lab">Шлифовка</span></div></div></div>
+<dl class="spec rv"><div><dt class="lab">Рейтинг</dt><dd>4,9 ★ · 64 оценки</dd></div><div><dt class="lab">Адрес</dt><dd>Рабочая ул., 31, стр. 1</dd></div><div><dt class="lab">Часы</dt><dd>Пн–пт 9:00–19:00, сб–вс 10:00–15:00</dd></div><div><dt class="lab">Оплата</dt><dd>Наличными, оплата картой, банковским переводом, безналичная</dd></div></dl></div></section>
 <section class="voices sec" id="voices"><div class="wrap">
 <div class="top3"><div class="score rv"><span class="tag lab"><b>Отзывы</b> · Яндекс Карты</span><b>4,9</b><div class="stars"><i></i><i></i><i></i><i></i><i class="half"></i></div><span class="lab">64 оценок · 37 отзывов</span></div>
 </div></div>
 <div class="qrow paper"><div><div class="q"><span class="qm">“</span><p>Хочу выразить огромную благодарность Станиславу и его команде за профессионально и качественно выполненный ремонт и покраску моего автомобиля.</p><div><span class="who"><i>М</i><span><b>Михаил</b><small>Яндекс Карты</small></span></span><span class="st">★★★★★</span></div></div><div class="q"><span class="qm">“</span><p>Супер мастерская! На фото первые 3 фото до , последние две после. Обратились с проблемами: 1. Треснул передний бампер. 2. Помята крышка багажника. 3. Помят задний бампер. 4. В подфарных местал было замятие ( фары не в пазах ).</p><div><span class="who"><i>И</i><span><b>Иван Живых</b><small>Яндекс Карты</small></span></span><span class="st">★★★★★</span></div></div><div class="q"><span class="qm">“</span><p>Добрый день. Хочу рассказать про этих замечательных специалистов, мастеров и кудесников своего дела.. В прошлом году отдавали ТУАРЕГ ( супруги) в один из супер сервисом под покраску, после чего уехал в командировку.</p><div><span class="who"><i>В</i><span><b>Владимир Дворянчиков</b><small>Яндекс Карты</small></span></span><span class="st">★★★★★</span></div></div><div class="q"><span class="qm">“</span><p>Можно было б поставить 6 звёзд-без раздумий поставил бы! Ауди. 5 позиций: пер. бампер, два запущенных крыла🤦🏼‍♂️, порог, запущенный багажник🤦🏼‍♂️. Машину не узнал, честно!</p><div><span class="who"><i>С</i><span><b>Сергей К.</b><small>Яндекс Карты</small></span></span><span class="st">★★★★★</span></div></div><div class="q"><span class="qm">“</span><p>Хочу поблагодарить Станислава и всю его немногочисленную команду !!! Свой автомобиль , после проделанной работы( ремонт и покраска )забрала , как будто новый из автосалона ! Меня тепло встретили , все рассказали, показали .</p><div><span class="who"><i>М</i><span><b>Мария</b><small>Яндекс Карты</small></span></span><span class="st">★★★★★</span></div></div><div class="q"><span class="qm">“</span><p>Добрый день! Столкнулся с проблемой коррозии чуда автопрома VW Tiguan в районе дверных ручек , а т.ж. незначительных сколов лкп капота автомобиля за период эксплуатации с 2011 по 2023 г.</p><div><span class="who"><i>Ю</i><span><b>Юрий Голуб</b><small>Яндекс Карты</small></span></span><span class="st">★★★★★</span></div></div><div class="q"><span class="qm">“</span><p>Отдала машину после ДТП по рекомендации, не питая излишних иллюзий. Каково же было мое удивление, когда буквально через 6 дней меня пригласили её забрать-меня ждал НОВЫЙ автомобиль- настолько качественно были восстановлены…</p><div><span class="who"><i>Н</i><span><b>Наталья М.</b><small>Яндекс Карты</small></span></span><span class="st">★★★★★</span></div></div><div class="q"><span class="qm">“</span><p>Было ДТП , въехали в задний бампер . Так как сильно лопнул , было принято решение купить новый , но так как с запчастями проблема , приобрел китайский . Китайский не подошел , ребята сказали попробуют восстановить мой .</p><div><span class="who"><i>И</i><span><b>Илья Поляков</b><small>Яндекс Карты</small></span></span><span class="st">★★★★★</span></div></div><div class="q"><span class="qm">“</span><p>Хочу поблагодарить Станислава и его команду за работу!!!Ребята молодцы, знатоки своего дела, машина после небольшого ремонта как новая, краска подобрана идеально, кузовной ремонт вообще огонь, правда пришлось подождать, но за это…</p><div><span class="who"><i>Л</i><span><b>Лариса Изотова</b><small>Яндекс Карты</small></span></span><span class="st">★★★★★</span></div></div><div class="q"><span class="qm">“</span><p>Сегодня получила свою машину из сервиса( меняли пороги и крылья). Ремонт на высоте. Новые пороги и крылья настолько ювелирно вварены, установлены и покрашены, что не отличаются от заводских. Точно подобран колор краски.</p><div><span class="who"><i>Г</i><span><b>Галина Снегирёва</b><small>Яндекс Карты</small></span></span><span class="st">★★★★★</span></div></div><div class="q"><span class="qm">“</span><p>Хочу выразить огромные слова благодарности Станиславу и его команде, за безупречно проделанную работу!!!</p><div><span class="who"><i>Н</i><span><b>Наиль Р.</b><small>Яндекс Карты</small></span></span><span class="st">★★★★★</span></div></div><div class="q"><span class="qm">“</span><p>Искал долго специалистов своего дела для покраски авто. В городе мало специалистов которые хорошо делают свою работу и дают гарантию на неё.</p><div><span class="who"><i>А</i><span><b>Алексей</b><small>Яндекс Карты</small></span></span><span class="st">★★★★★</span></div></div><div class="q"><span class="qm">“</span><p>Хочу выразить огромную благодарность Станиславу за профессионально и качественно выполненную работу.</p><div><span class="who"><i>О</i><span><b>Олег Александров</b><small>Яндекс Карты</small></span></span><span class="st">★★★★★</span></div></div><div class="q"><span class="qm">“</span><p>Хочу выразить огромную благодарность Станиславу за профессионально и качественно выполненную работу.</p><div><span class="who"><i>О</i><span><b>Олег Александров</b><small>Яндекс Карты</small></span></span><span class="st">★★★★★</span></div></div></div></div><div class="qrow rev"><div></div></div>
 <div class="wrap revlinks"><a class="allrev" href="https://yandex.ru/maps/org/studiyapokraskiavtomobiley/232155461489/reviews/" target="_blank" rel="noopener">Все 37 отзывов на Яндекс Картах →</a></div></section>
 <section class="faq sec"><div class="wrap"><div><span class="tag lab"><b>Вопросы</b></span><h2 class="H big">Коротко <br>о&nbsp;главном</h2></div><div class="rv"><details open><summary>Сколько стоит ремонт?</summary><p>По прайсу сервиса: полировка автомобиля — от 20 000 ₽. Точную сумму мастер назовёт после осмотра.</p></details><details><summary>Как записаться?</summary><p>Позвоните по номеру +7 929 578-96-64, напишите в Telegram или соберите заказ-наряд на этой странице: он уйдёт сообщением.</p></details><details><summary>Как можно оплатить?</summary><p>Наличными, оплата картой, банковским переводом, безналичная.</p></details><details><summary>Где вы находитесь?</summary><p>Электросталь, Рабочая ул., 31, стр. 1.</p></details><details><summary>Во сколько работаете?</summary><p>Пн–пт 9:00–19:00, сб–вс 10:00–15:00.</p></details></div></div></section>
-<section class="final" id="contacts"><img src="img/c70.jpg" alt="Mercedes в цеху Car Paint Studio" loading="lazy" width="1280" height="960"><div class="wrap">
+<section class="final" id="contacts"><img src="img/c70.jpg?v=2" alt="Mercedes в цеху Car Paint Studio" loading="lazy" width="1280" height="960"><div class="wrap">
 <span class="tag lab"><b>Контакты</b> · <span class="live lab"><b></b><span>пн–пт 9–19, сб–вс 10–15</span></span></span>
 <h2 class="H big">Приезжайте <br><em>на осмотр</em></h2>
 <a class="tel" href="tel:+79295789664">+7 929 578-96-64</a>
 <div class="fgrid"><dl><dt class="lab">Адрес</dt><dd><a href="https://yandex.ru/maps/org/studiyapokraskiavtomobiley/232155461489/" target="_blank" rel="noopener">Электросталь, Рабочая ул., 31, стр. 1</a></dd></dl><dl><dt class="lab">Часы</dt><dd>Пн–пт 9:00–19:00, сб–вс 10:00–15:00</dd></dl>
 <div class="cta"><a class="btn btn-acc" href="#cfg">Собрать наряд <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-ghost" href="https://t.me/+79295789664" target="_blank" rel="noopener">Telegram</a><a class="btn btn-ghost" href="https://wa.me/79295789664" target="_blank" rel="noopener">WhatsApp</a></div></div>
 </div></section></main>
-<footer><div class="wrap"><span>Студия покраски автомобилей Покраска и кузовной ремонт · Электросталь, Рабочая ул., 31, стр. 1</span><span>© 2026 Car Paint Studio</span></div></footer>
+<footer><div class="wrap"><span>Car Paint Studio · Электросталь, Рабочая ул., 31, стр. 1</span><span>© 2026 Car Paint Studio</span></div></footer>
 <nav class="dock" aria-label="Быстрая связь"><a class="btn btn-ghost" href="tel:+79295789664">Позвонить</a><a class="btn btn-ghost" href="https://t.me/+79295789664" target="_blank" rel="noopener">Telegram</a><a class="btn btn-acc" id="dockGo" href="#cfg">Рассчитать</a></nav><script>
 (function(){
   var $ = function(s, r){ return (r || document).querySelector(s); }, $$ = function(s, r){ return [].slice.call((r || document).querySelectorAll(s)); };
@@ -909,37 +813,13 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 
 <script>
 (function(){
   var root = document.documentElement; root.className += ' js';
-  var WA = '79295789664', NAME = 'Студия покраски автомобилей Покраска и кузовной ремонт', ZN = {"bumper": "Передний бампер", "lights": "Фары", "hood": "Капот", "fenders": "Передние крылья", "mirrors": "Зеркала", "roof": "Крыша", "doors": "Двери", "rfenders": "Задние крылья", "trunk": "Крышка багажника", "rbumper": "Задний бампер"}, HOURS = [["10:00", "15:00"], ["09:00", "19:00"], ["09:00", "19:00"], ["09:00", "19:00"], ["09:00", "19:00"], ["09:00", "19:00"], ["10:00", "15:00"]], CARS = {"BMW": [["1 серии", "хэтчбек"], ["3 серии", "седан"], ["5 серии", "седан"], ["7 серии", "седан"], ["M5", "седан"], ["M4", "купе"], ["X1", "кроссовер"], ["X3", "кроссовер"], ["X4", "кроссовер"], ["X5", "внедорожник"], ["X6", "внедорожник"], ["X7", "внедорожник"], ["XM", "внедорожник"]], "Mercedes-Benz": [["A-Class", "хэтчбек"], ["C-Class", "седан"], ["E-Class", "седан"], ["S-Class", "седан"], ["CLA", "седан"], ["GLA", "кроссовер"], ["GLC", "кроссовер"], ["GLE", "внедорожник"], ["GLS", "внедорожник"], ["G-Class", "внедорожник"], ["AMG GT", "купе"], ["V-Class", "минивэн"]], "Audi": [["A3", "седан"], ["A4", "седан"], ["A5", "лифтбек"], ["A6", "седан"], ["A7", "лифтбек"], ["A8", "седан"], ["Q3", "кроссовер"], ["Q5", "кроссовер"], ["Q7", "внедорожник"], ["Q8", "внедорожник"], ["RS 6", "универсал"], ["e-tron", "кроссовер"]], "Porsche": [["Macan", "кроссовер"], ["Cayenne", "внедорожник"], ["Cayenne Coupe", "внедорожник"], ["Panamera", "лифтбек"], ["911", "купе"], ["718", "купе"], ["Taycan", "седан"]], "Toyota": [["Camry", "седан"], ["Corolla", "седан"], ["RAV4", "кроссовер"], ["Highlander", "внедорожник"], ["Land Cruiser Prado", "внедорожник"], ["Land Cruiser 300", "внедорожник"], ["Fortuner", "внедорожник"], ["Hilux", "пикап"]], "Lexus": [["ES", "седан"], ["LS", "седан"], ["UX", "кроссовер"], ["NX", "кроссовер"], ["RX", "кроссовер"], ["GX", "внедорожник"], ["LX", "внедорожник"]], "Land Rover": [["Range Rover", "внедорожник"], ["Range Rover Sport", "внедорожник"], ["Range Rover Velar", "кроссовер"], ["Range Rover Evoque", "кроссовер"], ["Defender", "внедорожник"], ["Discovery", "внедорожник"]], "Li Auto": [["L6", "внедорожник"], ["L7", "внедорожник"], ["L8", "внедорожник"], ["L9", "внедорожник"]], "Zeekr": [["001", "лифтбек"], ["007", "седан"], ["7X", "кроссовер"], ["9X", "внедорожник"]], "Kia": [["Rio", "седан"], ["Ceed", "хэтчбек"], ["Cerato", "седан"], ["K5", "седан"], ["Seltos", "кроссовер"], ["Sportage", "кроссовер"], ["Sorento", "внедорожник"], ["Mohave", "внедорожник"], ["Carnival", "минивэн"]], "Hyundai": [["Solaris", "седан"], ["Elantra", "седан"], ["Sonata", "седан"], ["Creta", "кроссовер"], ["Tucson", "кроссовер"], ["Santa Fe", "внедорожник"], ["Palisade", "внедорожник"]], "Volkswagen": [["Polo", "седан"], ["Jetta", "седан"], ["Golf", "хэтчбек"], ["Passat", "седан"], ["Tiguan", "кроссовер"], ["Teramont", "внедорожник"], ["Touareg", "внедорожник"]], "Genesis": [["G70", "седан"], ["G80", "седан"], ["G90", "седан"], ["GV70", "кроссовер"], ["GV80", "внедорожник"]], "Mazda": [["3", "седан"], ["6", "седан"], ["CX-30", "кроссовер"], ["CX-5", "кроссовер"], ["CX-60", "кроссовер"], ["CX-9", "внедорожник"]], "Haval": [["Jolion", "кроссовер"], ["F7", "кроссовер"], ["F7x", "кроссовер"], ["H6", "кроссовер"], ["Dargo", "внедорожник"], ["H9", "внедорожник"]], "Chery": [["Arrizo 8", "седан"], ["Tiggo 4", "кроссовер"], ["Tiggo 7 Pro", "кроссовер"], ["Tiggo 8 Pro", "внедорожник"], ["Tiggo 9", "внедорожник"]], "Geely": [["Emgrand", "седан"], ["Coolray", "кроссовер"], ["Atlas", "кроссовер"], ["Tugella", "кроссовер"], ["Monjaro", "внедорожник"], ["Okavango", "внедорожник"]], "Exeed": [["LX", "кроссовер"], ["TXL", "кроссовер"], ["RX", "кроссовер"], ["VX", "внедорожник"]], "Tank": [["300", "внедорожник"], ["400", "внедорожник"], ["500", "внедорожник"]], "Volvo": [["S60", "седан"], ["S90", "седан"], ["XC40", "кроссовер"], ["XC60", "кроссовер"], ["XC90", "внедорожник"]], "Skoda": [["Rapid", "лифтбек"], ["Octavia", "лифтбек"], ["Superb", "лифтбек"], ["Karoq", "кроссовер"], ["Kodiaq", "кроссовер"]], "Nissan": [["Almera", "седан"], ["Qashqai", "кроссовер"], ["X-Trail", "кроссовер"], ["Murano", "кроссовер"], ["Patrol", "внедорожник"]], "Mitsubishi": [["Lancer", "седан"], ["ASX", "кроссовер"], ["Outlander", "кроссовер"], ["Pajero Sport", "внедорожник"], ["L200", "пикап"]], "Infiniti": [["Q50", "седан"], ["QX50", "кроссовер"], ["QX60", "внедорожник"], ["QX80", "внедорожник"]], "Changan": [["UNI-V", "лифтбек"], ["CS35 Plus", "кроссовер"], ["CS55 Plus", "кроссовер"], ["UNI-K", "кроссовер"], ["CS75 Plus", "кроссовер"]], "Jaecoo": [["J7", "кроссовер"], ["J8", "внедорожник"]], "Omoda": [["C5", "кроссовер"], ["S5", "седан"]], "Voyah": [["Free", "кроссовер"], ["Dream", "минивэн"], ["Passion", "седан"]], "Hongqi": [["H5", "седан"], ["H9", "седан"], ["HS5", "кроссовер"], ["E-HS9", "внедорожник"]], "Tesla": [["Model 3", "седан"], ["Model Y", "кроссовер"], ["Model S", "лифтбек"], ["Model X", "внедорожник"]], "Subaru": [["XV", "кроссовер"], ["Forester", "кроссовер"], ["Outback", "универсал"]], "Honda": [["Civic", "седан"], ["Accord", "седан"], ["CR-V", "кроссовер"]], "Ford": [["Focus", "хэтчбек"], ["Mondeo", "седан"], ["Kuga", "кроссовер"], ["Explorer", "внедорожник"]], "Lada": [["Granta", "седан"], ["Vesta", "седан"], ["Largus", "универсал"], ["Niva Travel", "внедорожник"]], "ГАЗ": [["ГАЗель Next", "минивэн"], ["ГАЗель Бизнес", "минивэн"], ["Соболь", "минивэн"]]}, CLS = {"седан": 0, "хэтчбек": 0, "лифтбек": 0, "купе": 0, "кабриолет": 0, "универсал": 1, "кроссовер": 1, "минивэн": 2, "внедорожник": 2, "пикап": 2};
+  var WA = '79295789664', NAME = 'Car Paint Studio', ZN = {"bumper": "Передний бампер", "lights": "Фары", "hood": "Капот", "fenders": "Передние крылья", "mirrors": "Зеркала", "roof": "Крыша", "doors": "Двери", "rfenders": "Задние крылья", "trunk": "Крышка багажника", "rbumper": "Задний бампер"}, HOURS = [["10:00", "15:00"], ["09:00", "19:00"], ["09:00", "19:00"], ["09:00", "19:00"], ["09:00", "19:00"], ["09:00", "19:00"], ["10:00", "15:00"]], CARS = {"BMW": [["1 серии", "хэтчбек"], ["3 серии", "седан"], ["5 серии", "седан"], ["7 серии", "седан"], ["M5", "седан"], ["M4", "купе"], ["X1", "кроссовер"], ["X3", "кроссовер"], ["X4", "кроссовер"], ["X5", "внедорожник"], ["X6", "внедорожник"], ["X7", "внедорожник"], ["XM", "внедорожник"]], "Mercedes-Benz": [["A-Class", "хэтчбек"], ["C-Class", "седан"], ["E-Class", "седан"], ["S-Class", "седан"], ["CLA", "седан"], ["GLA", "кроссовер"], ["GLC", "кроссовер"], ["GLE", "внедорожник"], ["GLS", "внедорожник"], ["G-Class", "внедорожник"], ["AMG GT", "купе"], ["V-Class", "минивэн"]], "Audi": [["A3", "седан"], ["A4", "седан"], ["A5", "лифтбек"], ["A6", "седан"], ["A7", "лифтбек"], ["A8", "седан"], ["Q3", "кроссовер"], ["Q5", "кроссовер"], ["Q7", "внедорожник"], ["Q8", "внедорожник"], ["RS 6", "универсал"], ["e-tron", "кроссовер"]], "Porsche": [["Macan", "кроссовер"], ["Cayenne", "внедорожник"], ["Cayenne Coupe", "внедорожник"], ["Panamera", "лифтбек"], ["911", "купе"], ["718", "купе"], ["Taycan", "седан"]], "Toyota": [["Camry", "седан"], ["Corolla", "седан"], ["RAV4", "кроссовер"], ["Highlander", "внедорожник"], ["Land Cruiser Prado", "внедорожник"], ["Land Cruiser 300", "внедорожник"], ["Fortuner", "внедорожник"], ["Hilux", "пикап"]], "Lexus": [["ES", "седан"], ["LS", "седан"], ["UX", "кроссовер"], ["NX", "кроссовер"], ["RX", "кроссовер"], ["GX", "внедорожник"], ["LX", "внедорожник"]], "Land Rover": [["Range Rover", "внедорожник"], ["Range Rover Sport", "внедорожник"], ["Range Rover Velar", "кроссовер"], ["Range Rover Evoque", "кроссовер"], ["Defender", "внедорожник"], ["Discovery", "внедорожник"]], "Li Auto": [["L6", "внедорожник"], ["L7", "внедорожник"], ["L8", "внедорожник"], ["L9", "внедорожник"]], "Zeekr": [["001", "лифтбек"], ["007", "седан"], ["7X", "кроссовер"], ["9X", "внедорожник"]], "Kia": [["Rio", "седан"], ["Ceed", "хэтчбек"], ["Cerato", "седан"], ["K5", "седан"], ["Seltos", "кроссовер"], ["Sportage", "кроссовер"], ["Sorento", "внедорожник"], ["Mohave", "внедорожник"], ["Carnival", "минивэн"]], "Hyundai": [["Solaris", "седан"], ["Elantra", "седан"], ["Sonata", "седан"], ["Creta", "кроссовер"], ["Tucson", "кроссовер"], ["Santa Fe", "внедорожник"], ["Palisade", "внедорожник"]], "Volkswagen": [["Polo", "седан"], ["Jetta", "седан"], ["Golf", "хэтчбек"], ["Passat", "седан"], ["Tiguan", "кроссовер"], ["Teramont", "внедорожник"], ["Touareg", "внедорожник"]], "Genesis": [["G70", "седан"], ["G80", "седан"], ["G90", "седан"], ["GV70", "кроссовер"], ["GV80", "внедорожник"]], "Mazda": [["3", "седан"], ["6", "седан"], ["CX-30", "кроссовер"], ["CX-5", "кроссовер"], ["CX-60", "кроссовер"], ["CX-9", "внедорожник"]], "Haval": [["Jolion", "кроссовер"], ["F7", "кроссовер"], ["F7x", "кроссовер"], ["H6", "кроссовер"], ["Dargo", "внедорожник"], ["H9", "внедорожник"]], "Chery": [["Arrizo 8", "седан"], ["Tiggo 4", "кроссовер"], ["Tiggo 7 Pro", "кроссовер"], ["Tiggo 8 Pro", "внедорожник"], ["Tiggo 9", "внедорожник"]], "Geely": [["Emgrand", "седан"], ["Coolray", "кроссовер"], ["Atlas", "кроссовер"], ["Tugella", "кроссовер"], ["Monjaro", "внедорожник"], ["Okavango", "внедорожник"]], "Exeed": [["LX", "кроссовер"], ["TXL", "кроссовер"], ["RX", "кроссовер"], ["VX", "внедорожник"]], "Tank": [["300", "внедорожник"], ["400", "внедорожник"], ["500", "внедорожник"]], "Volvo": [["S60", "седан"], ["S90", "седан"], ["XC40", "кроссовер"], ["XC60", "кроссовер"], ["XC90", "внедорожник"]], "Skoda": [["Rapid", "лифтбек"], ["Octavia", "лифтбек"], ["Superb", "лифтбек"], ["Karoq", "кроссовер"], ["Kodiaq", "кроссовер"]], "Nissan": [["Almera", "седан"], ["Qashqai", "кроссовер"], ["X-Trail", "кроссовер"], ["Murano", "кроссовер"], ["Patrol", "внедорожник"]], "Mitsubishi": [["Lancer", "седан"], ["ASX", "кроссовер"], ["Outlander", "кроссовер"], ["Pajero Sport", "внедорожник"], ["L200", "пикап"]], "Infiniti": [["Q50", "седан"], ["QX50", "кроссовер"], ["QX60", "внедорожник"], ["QX80", "внедорожник"]], "Changan": [["UNI-V", "лифтбек"], ["CS35 Plus", "кроссовер"], ["CS55 Plus", "кроссовер"], ["UNI-K", "кроссовер"], ["CS75 Plus", "кроссовер"]], "Jaecoo": [["J7", "кроссовер"], ["J8", "внедорожник"]], "Omoda": [["C5", "кроссовер"], ["S5", "седан"]], "Voyah": [["Free", "кроссовер"], ["Dream", "минивэн"], ["Passion", "седан"]], "Hongqi": [["H5", "седан"], ["H9", "седан"], ["HS5", "кроссовер"], ["E-HS9", "внедорожник"]], "Tesla": [["Model 3", "седан"], ["Model Y", "кроссовер"], ["Model S", "лифтбек"], ["Model X", "внедорожник"]], "Subaru": [["XV", "кроссовер"], ["Forester", "кроссовер"], ["Outback", "универсал"]], "Honda": [["Civic", "седан"], ["Accord", "седан"], ["CR-V", "кроссовер"]], "Ford": [["Focus", "хэтчбек"], ["Mondeo", "седан"], ["Kuga", "кроссовер"], ["Explorer", "внедорожник"]], "Lada": [["Granta", "седан"], ["Vesta", "седан"], ["Largus", "универсал"], ["Niva Travel", "внедорожник"]], "ГАЗ": [["ГАЗель Next", "минивэн"], ["ГАЗель Бизнес", "минивэн"], ["Соболь", "минивэн"]]}, CLS = {"седан": 0, "хэтчбек": 0, "лифтбек": 0, "купе": 0, "кабриолет": 0, "универсал": 1, "кроссовер": 1, "минивэн": 2, "внедорожник": 2, "пикап": 2};
   var $ = function(s, r){ return (r || document).querySelector(s); }, $$ = function(s, r){ return [].slice.call((r || document).querySelectorAll(s)); };
   var fmt = function(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽'; };
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // до реагентов: счёт в днях по дате города; ноябрь–март — «уже на дорогах»; апрель–август — блок скрыт
-  (function(){
-    var w = $('#winter'); if(!w) return;
-    var now = new Date(), m = now.getMonth() + 1, t = new Date(now.getFullYear(), +w.dataset.m - 1, +w.dataset.d);
-    if(m >= 4 && m <= 8){ w.classList.add('off'); return; }
-    var days = Math.ceil((t - now) / 864e5);
-    if(m <= 3 || days <= 0){
-      $('.wt', w).textContent = w.dataset.lateT || 'Реагенты уже';
-      $('.wn', w).innerHTML = w.dataset.lateN || 'на дорогах';
-      $('.wp', w).textContent = w.dataset.lateP || 'Каждая поездка по реагентам и щебню — новые сколы на капоте и бампере. Плёнку клеят и зимой: бокс тёплый, машина сохнет за 1–2 дня.';
-    } else {
-      var n = days % 100, k = n % 10, wd = (n > 10 && n < 20) ? 'дней' : k === 1 ? 'день' : (k > 1 && k < 5) ? 'дня' : 'дней';
-      $('.wd', w).textContent = days; $('.wdw', w).textContent = wd;
-    }
-    var b = $('[data-winter]', w);
-    if(b) b.addEventListener('click', function(){
-      var r = $('#pk-risk'); if(r){ r.checked = true; r.dispatchEvent(new Event('change', {bubbles: true})); }
-      (b.dataset.winter || '').split('|').forEach(function(v){
-        var c = v && $$('input[name="add"]').filter(function(i){ return i.value === v; })[0];
-        if(c && !c.checked){ c.checked = true; c.dispatchEvent(new Event('change', {bubbles: true})); } });
-    });
-  })();
-
   // шапка
-  var top = $('.top'), onScroll = [];
-  onScroll.push(function(){ top.classList.toggle('solid', scrollY > 40); });
+  var top = $('.top');
 
   // открыто ли сейчас (время студии, UTC+3)
   (function(){
@@ -952,56 +832,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 
         txt = 'Закрыто · откроемся ' + (k === 0 ? 'сегодня' : k === 1 ? 'завтра' : 'в ' + days[dd]) + ' в ' + h[0]; break; } }
     $$('.live').forEach(function(el){ el.classList.toggle('off', !open); $('span', el).textContent = txt || ''; });
   })();
-
-  // сцена: плёнка ложится деталь за деталью
-  // компьютер — по прокрутке; телефон — сама, когда блок на экране, плюс кнопки пакетов
-  var scene = $('.scene');
-  if(scene){
-    scene.classList.remove('done');
-    var zs = $$('.car .z', scene), order = scene.dataset.order.split(','), risk = scene.dataset.risk.split(','),
-        states = $$('.state', scene), lis = $$('.meter li', scene), pcts = $$('.pct span,.mpct span', scene), wrapG = $('.carwrap', scene),
-        tabsB = $$('.ptabs button', scene);
-    var full = order.length, rN = risk.length, curN = -1;
-    var setN = function(n){
-      if(n === curN) return; curN = n;
-      var on = order.slice(0, n);
-      zs.forEach(function(z){ z.classList.toggle('on', on.indexOf(z.dataset.z) > -1); });
-      lis.forEach(function(li){ li.classList.toggle('on', on.indexOf(li.dataset.z) > -1); });
-      var st = n >= full ? 2 : n >= rN ? 1 : 0;
-      states.forEach(function(s, i){ s.classList.toggle('on', i === st); });
-      tabsB.forEach(function(b){ b.classList.toggle('on', +b.dataset.st === st); });
-      pcts.forEach(function(x){ x.textContent = Math.round(n / full * 100); });
-      wrapG.style.setProperty('--glow', n ? 1 : 0);
-    };
-    if(matchMedia('(max-width: 900px)').matches){
-      scene.classList.add('auto'); setN(0);
-      var plan = [], last = null, wait = 0, running = false;
-      var go = function(steps){ plan = steps; if(!running){ running = true; last = null; requestAnimationFrame(tickS); } };
-      var tickS = function(t){
-        if(last === null) last = t; var dt = t - last; last = t; wait -= dt;
-        while(wait <= 0 && plan.length){
-          var st = plan[0];
-          if(st[0] === 'hold'){ plan.shift(); wait += st[1]; continue; }
-          if(curN === st[0]){ plan.shift(); continue; }
-          setN(curN + (st[0] > curN ? 1 : -1)); wait += st[1];
-        }
-        if(plan.length || wait > 0) requestAnimationFrame(tickS); else running = false;
-      };
-      var seq = [['hold', 350], [rN, 260], ['hold', 1700], [full, 200]];
-      if('IntersectionObserver' in window){
-        var sio = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ go(seq.slice()); sio.disconnect(); } }); }, {threshold:.45});
-        sio.observe($('.carwrap', scene));
-      } else setN(full);
-      tabsB.forEach(function(b){ b.addEventListener('click', function(){ sio && sio.disconnect(); go([[+b.dataset.st === 2 ? full : rN, 90]]); }); });
-    } else {
-      onScroll.push(function(){
-        var r = scene.getBoundingClientRect(), span = scene.offsetHeight - innerHeight;
-        var p = Math.min(1, Math.max(0, -r.top / span));
-        // 0–.12 вступление, .12–.48 зоны риска, .48–.6 пауза, .6–.92 остальное
-        setN(p < .12 ? 0 : p < .48 ? Math.ceil((p - .12) / .36 * rN) : p < .6 ? rN : Math.min(full, rN + Math.ceil((p - .6) / .32 * (full - rN))));
-      });
-    }
-  }
 
   // заказ-наряд
   var f = $('#cfgForm');
@@ -1062,7 +892,13 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 
       return {m:m, sum:sum, from:from, rows:rows, car:car, ask:ask};
     };
     var shown = 0, raf;
-    var animateTo = function(v, from){ var a = shown, t0 = null; shown = v; cancelAnimationFrame(raf);
+    var animateTo = function(v, from){ if (v === shown || reduce) {
+        cancelAnimationFrame(raf);
+        shown = v;
+        total.textContent = v ? (from ? 'от ' : '') + fmt(v) : '—';
+        return;
+      }
+      var a = shown, t0 = null; shown = v; cancelAnimationFrame(raf);
       (function step(t){ if(!t0) t0 = t; var k = Math.min(1, (t - t0) / 700); total.textContent = v || a ? (from && v ? 'от ' : '') + fmt(Math.round(a + (v - a) * (1 - Math.pow(1 - k, 3)))) : '—'; if(k < 1) raf = requestAnimationFrame(step); })(performance.now());
     };
     var upd = function(){
@@ -1086,82 +922,17 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 
     if(dockBtn) dockBtn.addEventListener('click', function(){ if(state().sum) copyGo(); });
   }
 
-  // работы на компьютере (02.11): навёл мышь на ленту — колесо листает фото вбок, у краёв ленты колесо снова листает страницу; ленту можно тянуть мышью
-  var works = $('.works'), track = $('.track'), ghost = $('.ghost');
-  if(works && track && matchMedia('(hover: hover) and (pointer: fine)').matches){
-    root.classList.add('js-wheel'); track.style.scrollSnapType = 'none';
-    var maxL = function(){ return track.scrollWidth - track.clientWidth; }, goal = null;
-    var glide = function(){ var d = goal - track.scrollLeft; if(Math.abs(d) < .5){ track.scrollLeft = goal; goal = null; return; } track.scrollLeft += d * .18; requestAnimationFrame(glide); };
-    track.addEventListener('wheel', function(ev){
-      var d = Math.abs(ev.deltaY) > Math.abs(ev.deltaX) ? ev.deltaY : ev.deltaX, m = maxL(), cur = goal === null ? track.scrollLeft : goal;
-      if(m <= 2 || (d < 0 && cur <= 0) || (d > 0 && cur >= m - 1)) return;
-      ev.preventDefault(); var start = goal === null; goal = Math.max(0, Math.min(m, cur + d * 1.6)); if(start) requestAnimationFrame(glide);
-    }, {passive: false});
-    var drag = null;
-    track.addEventListener('mousedown', function(ev){ drag = {x: ev.clientX, l: track.scrollLeft, moved: false}; goal = null; track.classList.add('drag'); ev.preventDefault(); });
-    addEventListener('mousemove', function(ev){ if(!drag) return; var dx = ev.clientX - drag.x; if(Math.abs(dx) > 4) drag.moved = true; track.scrollLeft = drag.l - dx; });
-    addEventListener('mouseup', function(){ if(drag){ track.classList.remove('drag'); setTimeout(function(){ drag = null; }, 0); } });
-    track.addEventListener('click', function(ev){ if(drag && drag.moved){ ev.preventDefault(); ev.stopPropagation(); } }, true);
-    if(ghost) track.addEventListener('scroll', function(){ ghost.style.transform = 'translate(' + (-track.scrollLeft * .35) + 'px,-50%)'; }, {passive: true});
-    var hp = $('.head p', works), hp0 = hp ? hp.textContent : '';
-    var fits = function(){ var sw = $('.swipe', works), f = maxL() <= 2; if(sw) sw.style.visibility = f ? 'hidden' : ''; track.style.justifyContent = f ? 'center' : ''; if(hp) hp.textContent = f ? hp0.replace(/\s*Листайте дальше\.?/, '') : hp0; };  // всё влезло — не зовём листать
-    fits(); addEventListener('resize', fits);
-  }
 
-  if(works && track && !root.classList.contains('js-wheel') && !reduce && 'IntersectionObserver' in window){
-    var nio = new IntersectionObserver(function(es){ es.forEach(function(e){ if(!e.isIntersecting) return; nio.disconnect();
-      var t0 = null; (function nud(t){ if(t0 === null) t0 = t; var k = (t - t0) / 1300; if(k > 1){ track.scrollLeft = 0; return; }
-        track.scrollLeft = Math.sin(Math.PI * k) * 120; requestAnimationFrame(nud); })(performance.now()); }); }, {threshold:.6});
-    nio.observe(track);
-  }
-
-  // бегущие строки без дыр: набор повторяем, пока не закроет экран, сдвиг ровно на ширину набора
-  var touch = matchMedia('(hover:none)').matches;
-  $$('.row>div').forEach(function(tr){
-    var kids = [].slice.call(tr.children), half = kids.length / 2;
-    if(!half) return;
-    if(touch && tr.parentNode.classList.contains('qrow')){  // телефон: сами едут, палец останавливает
-      var box = tr.parentNode, sw = kids[half].offsetLeft - kids[0].offsetLeft, dir = box.classList.contains('rev') ? -1 : 1, pos = dir < 0 ? sw : 0, hold = 0, t0 = 0;
-      if(sw <= 0) return; box.scrollLeft = pos;
-      var stop = function(){ hold = 1; }, go = function(){ hold = 2; setTimeout(function(){ if(hold === 2){ pos = box.scrollLeft; hold = 0; } }, 1800); };
-      box.addEventListener('touchstart', stop, {passive: true}); box.addEventListener('touchend', go, {passive: true});
-      (function step(t){ var dt = t0 ? Math.min(64, t - t0) : 0; t0 = t;
-        if(!hold){ pos += dir * dt * .03; if(pos >= sw) pos -= sw; if(pos < 0) pos += sw; box.scrollLeft = pos; }
-        else if(box.scrollLeft >= sw * 1.5) box.scrollLeft -= sw; else if(box.scrollLeft < 2) box.scrollLeft += sw;
-        requestAnimationFrame(step); })(0);
-      return; }
-    var w = kids[half].offsetLeft - kids[0].offsetLeft; if(w <= 0) return;
-    kids.slice(half).forEach(function(k){ tr.removeChild(k); });
-    while(tr.scrollWidth < w + innerWidth + 200){ kids.slice(0, half).forEach(function(k){ tr.appendChild(k.cloneNode(true)); }); }
-    tr.style.setProperty('--w', w + 'px');
-    tr.style.animationName = 'runpx'; tr.style.animationDuration = (w / (tr.parentNode.classList.contains('qrow') ? 34 : 70)) + 's';
-  });
-
-  // линия процесса
-  var tl = $('.tl');
-  if(tl){ var bar = $('.bar', tl), stps = $$('.stp', tl);
-    onScroll.push(function(){ var r = tl.getBoundingClientRect(), mid = innerHeight * .6;
-      var p = Math.min(1, Math.max(0, (mid - r.top) / r.height)); bar.style.setProperty('--p', p);
-      stps.forEach(function(s){ s.classList.toggle('on', s.getBoundingClientRect().top < mid); }); }); }
-
-  var tick = false;
-  var run = function(){ tick = false; onScroll.forEach(function(fn){ fn(); }); };
-  addEventListener('scroll', function(){ if(!tick){ tick = true; requestAnimationFrame(run); } }, {passive:true});
-  addEventListener('resize', run); run();
-
+  function updateHeader(){ top.classList.toggle('solid', scrollY > 40); }
+  addEventListener('scroll', updateHeader, {passive:true});
+  updateHeader();
   // появление блоков
   if('IntersectionObserver' in window){
     var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add(e.target.classList.contains('final') ? 'lit' : 'in'); io.unobserve(e.target); } }); }, {rootMargin:'0px 0px -10% 0px'});
     $$('.rv,.wipe,.bars,.final').forEach(function(el){ io.observe(el); });
   } else { $$('.rv,.wipe,.bars').forEach(function(el){ el.classList.add('in'); }); $$('.final').forEach(function(el){ el.classList.add('lit'); }); }
 
-  // курсор-прицел
-  if(matchMedia('(hover:hover) and (pointer:fine)').matches && !reduce){
-    var c = document.createElement('div'); c.className = 'cur'; document.body.appendChild(c);
-    var x = 0, y = 0, cx = 0, cy = 0;
-    addEventListener('mousemove', function(e){ x = e.clientX; y = e.clientY; c.classList.add('on'); c.classList.toggle('big', !!e.target.closest('a,button,label,.shot,summary')); });
-    (function loop(){ cx += (x - cx) * .45; cy += (y - cy) * .45; c.style.transform = 'translate3d(' + cx + 'px,' + cy + 'px,0)'; requestAnimationFrame(loop); })();
-  }
+
 })();
 </script>
 <script>
@@ -1174,7 +945,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 
     while(over() && n++<20){ fs*=.94; h.style.fontSize=fs+'px'; }
   }); }
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit); else window.addEventListener('load',fit);
-  window.addEventListener('resize',fit);
+  var lastWidth = innerWidth;
+  window.addEventListener('resize',function(){
+    if(innerWidth !== lastWidth){ lastWidth = innerWidth; fit(); }
+  });
 })();
 </script>
 <script>
@@ -1220,11 +994,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 
   addEventListener('mouseup', function(){ if(!dn) return; var s = step(), to = Math.round(tr.scrollLeft / s) * s; dn = null; tr.classList.remove('drag'); tr.scrollTo({left:to}); });
 })();
 </script>
-<script>/* 13.12: ролики играют, только когда видны */
-(function(){var vs=[].slice.call(document.querySelectorAll('video[data-auto]'));
-function go(v){if(v.preload==='none'){v.preload='auto';}var p=v.play();if(p&&p.catch)p.catch(function(){});}
-if(!('IntersectionObserver' in window)){vs.forEach(go);return;}
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)go(e.target);else e.target.pause();});},{rootMargin:'150px 300px'});
-vs.forEach(function(v){io.observe(v);});})();</script>
-</body>
+<dialog id="viewer" aria-labelledby="viewer-title">
+<div class="viewer-header"><p id="viewer-title"></p>
+<button type="button" aria-label="Закрыть" class="close">×</button></div>
+<div class="screen"></div>
+<div class="viewer-nav"><button type="button" aria-label="Назад">←</button>
+<span></span><button type="button" aria-label="Дальше">→</button></div>
+</dialog><script src="studio.js"></script></body>
 </html>
