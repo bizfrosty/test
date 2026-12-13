@@ -218,3 +218,6 @@ html:has(#viewer[open]) { overflow: hidden }
 @media (prefers-reduced-motion:reduce) {
   .js .rv, .js .wipe { opacity: 1; transform: none; clip-path: none }
 }
+
+/* 13.12: на планшете фото отзыва во всю ширину было почти 1000 px в высоту */
+@media (min-width:641px) and (max-width:900px){ .sph{aspect-ratio:16/10} }
